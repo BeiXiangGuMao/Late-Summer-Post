@@ -23,6 +23,7 @@ const MicroStampRite := preload("res://scripts/micro/MicroStampRite.gd")
 const MicroPolishStamp := preload("res://scripts/micro/MicroPolishStamp.gd")
 const MicroPolishBox := preload("res://scripts/micro/MicroPolishBox.gd")
 const MicroDropLetter := preload("res://scripts/micro/MicroDropLetter.gd")
+const MicroInkBloom := preload("res://scripts/micro/MicroInkBloom.gd")
 
 const SAT_SHADER := "res://scripts/fx/fade_sat.gdshader"
 const PEEL_SHADER := "res://scripts/fx/peel.gdshader"
@@ -477,6 +478,8 @@ func _make_micro(id: String) -> Control:
                         return MicroPolishBox.new()
                 "drop_letter":
                         return MicroDropLetter.new()
+                "ink_bloom":
+                        return MicroInkBloom.new()
         push_warning("Main: 未知机关「%s」，已跳过" % id)
         return null
 

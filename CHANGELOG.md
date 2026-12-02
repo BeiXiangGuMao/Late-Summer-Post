@@ -1,5 +1,50 @@
 # 更新日志 · 夏末邮局（Godot 工程）
 
+## v0.5 预览内测版（Day1-8 可玩切片）
+
+### 新增
+- **第 8 日「晕开的字」**（八月十五日 · 星期五 · 小雨）：入伏第一场雨 → 阁楼里写给「十年后的爸爸妈妈」的信 →
+  雨滴落在「想」字上，三点水洇成一团雾 → 吹干信纸 → 「晕开的部分，就当是说不出口的部分」（LOG-12，全作题眼之一）
+  → 数信二选一 → 傍晚「云也是邮递员」→ 夜里读第八封信。全量时间轴 45 条，含内联分支。
+- **新微机关 `ink_bloom`（吹干晕开的字）**：雨滴坠落演出（加速下落 + 噗通 + 涟漪）→ 「想」字被泡开（三重错位假模糊 +
+  字迹褪淡）→ 按住信纸哈气（三条并行气流线 + 头部雾圈），拂过的水痕逐处收干 → 字迹慢慢回来，
+  但主晕痕留成一朵五瓣晕花（花瓣尖带晕出去的小墨点）→ 落款「夏末邮政」小邮戳淡入收束。全程无失败，越轻越温柔。
+- **读信器 v0.5**：信件 JSON 支持 `blooms` 字段（[{x,y,r,a}]，原点=纸面中心）——第 8 封信读完后三团水痕晕迹
+  随显影淡入，带不规则晕边与呼吸微动；读完后信纸极缓待机呼吸。
+- **信件**：letter08《晕开的字》（含 blooms 晕痕数据与 note）。
+- **工程自检脚本入库** `scripts/validate_project.py`：JSON 解析 / 条目类型 / 机关·背景·信件·BGM·SFX·粒子·染色·转场
+  引用 / LOG 连续性 / 每日 end 收尾 / GDScript 雷区（Variant 逃逸推断、循环外 continue、float%int）一键体检。
+
+### 主界面美化（Title v0.5）
+- **盖章式入场**：主标题 1.7 倍从上方落下，TRANS_BACK 回弹压平，落点同步「咚」的盖章音 + 二次轻压脉冲；
+  副标题（新增英文小字 SUMMER END POST OFFICE）与按钮组渐次浮现并复位。
+- **背景 Ken Burns**：14s 单程极慢呼吸缩放（1.0 ↔ 1.06），标题背景也「活着」。
+- **粒子氛围**：暖色光尘 ×16 + 夏末黄昏低频萤火虫 ×7。
+- **按钮手感**：hover 轻微放大（1.04，QUAD 缓动）+ 极轻 click 音，pressed 独立底色，移出弹性复位。
+- **程序化装饰**：右侧随夏夜的风摇摆的小信封（投影 + 封口折线 + 蜜糖色小邮票 + 地址线，浮动 ±3.5px / 摆动 ±3°）；
+  右下角 -8° 倾斜的双圈刻度邮戳「夏末邮政」，90s 一圈极慢自转。
+- **冷开场**：黑底雨丝粒子（70 根，0.16 透明度）让「雨声」有了形状；独白改为淡入 + 轻微上移浮现。
+
+### 修复（Godot 4.7.2 实测报错清零）
+- **微机关脚本解析错误 ×6 文件**（导致 Main.gd preload 链整体加载失败、游戏无法进入）：
+  - Variant 参与 `:=` 推断（Godot 4.7 新分析器报错）：`game.X` / `event.X` 为 Variant，13 处改为显式类型标注
+    （MicroWellMelon / MicroUmbrella / MicroCancelStamp / MicroFireflySign / MicroWashBag / MicroSplashBoots /
+    MicroPolishBox / MicroDropLetter / MicroPolishStamp / MicroStampRite）；
+  - `MicroSplashBoots.gd:269` 循环外 `continue`（白鹭惊飞演出想跳过已飞走的个体，实为函数体）→ 改 `return`；
+  - `MicroWellMelon.gd` 捞瓜水珠 `float % int` 无效操作数 → `fmod(float, 22.0)`。
+- **7 张「JPEG 伪装 PNG」导入损坏**（引擎报 Not a PNG file / ERR_FILE_CORRUPT，背景与信纸全部黑图）：
+  bg_alley / bg_hill / bg_river / bg_road / bg_room / bg_well / paper_letter 实为 JPEG 数据，
+  已全部转码为真 PNG（1344×768 / 1152×864），Godot 重新导入即正常。
+
+### 质感与操作
+- 吹干机关的气流线随路径法线展开（非简单圆点拖尾），头部双层雾圈表现「哈气」的体积感；
+- 水痕收干时半径微缩 + 边缘抖动，干透瞬间花瓣定形，节奏对应「字回来了，但晕痕留下了」；
+- 撕日历存档 / 选项分支 / LOG 收录提示（盖章式 toast）逻辑不变，兼容 Day1-8 全量。
+
+### 校验
+- 全部 26 个 GDScript 通过 gdtoolkit 4.5（gdparse）语法校验；
+- `python3 scripts/validate_project.py` 全部通过（day1-8 引用 / LOG-01~12 连续 / letter01-08 字段 / GDScript 雷区）。
+
 ## v0.4 预览内测版（Day1-7 可玩切片）
 
 ### 新增

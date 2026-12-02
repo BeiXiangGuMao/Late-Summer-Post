@@ -209,7 +209,7 @@ class SceneDraw extends Control:
 
                 # 路人萤火虫（远处小点，营造山坡氛围）
                 for i in 5:
-                        var a := game._t * 0.5 + float(i) * 1.3
+                        var a: float = game._t * 0.5 + float(i) * 1.3
                         var px := 80.0 + float(i) * 110.0 + sin(a) * 30.0
                         var py := 120.0 + cos(a * 0.8) * 26.0 + float(i) * 14.0
                         draw_circle(Vector2(px, py), 1.8, Color(game.GLOW.r, game.GLOW.g, game.GLOW.b, 0.30))

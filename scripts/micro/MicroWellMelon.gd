@@ -103,7 +103,7 @@ func _gui_input(event: InputEvent) -> void:
                         _dragging = false
         elif event is InputEventMouseMotion and _dragging and _phase in [0, 2]:
                 var v0 := _last_mouse - CRANK_CENTER
-                var v1 := event.position - CRANK_CENTER
+                var v1: Vector2 = event.position - CRANK_CENTER
                 if v0.length() > 10.0 and v1.length() > 10.0:
                         var d := v1.angle() - v0.angle()
                         while d > PI:
@@ -194,7 +194,7 @@ class SceneDraw extends Control:
                 draw_line(Vector2(266, 92), Vector2(374, 92), game.WOOD, 8.0)
                 # 摇柄（角度跟随玩家真实转动，不再按钟表自转）
                 draw_circle(game.CRANK_CENTER, 7.0, game.WOOD_DARK)
-                var hx := game.CRANK_CENTER + Vector2(cos(game._crank_ang), sin(game._crank_ang)) * 24.0
+                var hx: Vector2 = game.CRANK_CENTER + Vector2(cos(game._crank_ang), sin(game._crank_ang)) * 24.0
                 draw_line(game.CRANK_CENTER, hx, game.WOOD_DARK, 5.0)
                 draw_circle(hx, 6.0, game.WOOD)
 
@@ -214,7 +214,7 @@ class SceneDraw extends Control:
                         var da := clampf(1.0 - game._done_t * 0.8, 0.0, 1.0)
                         for i in 6:
                                 var dx := sin(float(i) * 2.7) * 20.0
-                                var dy := -((float(i * 13) % 22) + 6.0 + _t * 30.0)
+                                var dy: float = -(fmod(float(i * 13), 22.0) + 6.0 + _t * 30.0)
                                 draw_circle(melon + Vector2(dx, dy), 1.8, Color(0.72, 0.84, 0.9, da * 0.8))
 
         func _draw_melon(pos: Vector2, rope: float) -> void:

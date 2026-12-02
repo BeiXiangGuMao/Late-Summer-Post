@@ -244,7 +244,7 @@ class SceneDraw extends Control:
                         for i in game.STAINS.size():
                                 var off: Vector2 = game.STAINS[i]
                                 var rad: float = game.STAIN_R[i]
-                                var c := Vector2(body.get_center().x, body.get_center().y) + off * (body.size.x / game.BAG_RECT.size.x)
+                                var c: Vector2 = Vector2(body.get_center().x, body.get_center().y) + off * (body.size.x / game.BAG_RECT.size.x)
                                 draw_circle(c, rad, Color(game.INK.r, game.INK.g, game.INK.b, ink_a))
                                 draw_circle(c + Vector2(rad * 0.5, rad * 0.4), rad * 0.45, Color(game.INK.r, game.INK.g, game.INK.b, ink_a * 0.7))
                 # 搓净进度微光

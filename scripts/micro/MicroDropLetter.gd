@@ -178,7 +178,7 @@ class SceneDraw extends Control:
                 _draw_grama(Vector2(120, 236))
 
                 # 邮筒
-                var bump := sin(game._bump * 10.0) * 3.0 * game._bump
+                var bump: float = sin(game._bump * 10.0) * 3.0 * game._bump
                 var bx := Vector2(430, 190 + bump)
                 var sz := Vector2(140, 208)
                 var body := Rect2(bx - sz / 2.0, sz)
@@ -186,7 +186,7 @@ class SceneDraw extends Control:
                 var stripes := 6
                 for i in stripes:
                         var k := float(i) / float(stripes)
-                        var col := game.BOX_RED_DARK.lerp(game.BOX_RED_LIGHT, 0.35 + 0.65 * sin(k * PI))
+                        var col: Color = game.BOX_RED_DARK.lerp(game.BOX_RED_LIGHT, 0.35 + 0.65 * sin(k * PI))
                         draw_rect(Rect2(body.position.x + body.size.x * k, body.position.y, body.size.x / stripes + 1.0, body.size.y), col, true)
                 draw_line(Vector2(body.position.x, body.position.y + body.size.y * 0.62), Vector2(body.position.x + body.size.x, body.position.y + body.size.y * 0.62), game.BOX_RED_DARK, 2.5)
                 draw_rect(Rect2(body.position.x - 10.0, body.position.y + body.size.y, body.size.x + 20.0, 12.0), Color(0.3, 0.28, 0.26), true)

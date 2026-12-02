@@ -123,7 +123,7 @@ func _gui_input(event: InputEvent) -> void:
                         _dragging = false
         elif event is InputEventMouseMotion and _dragging and not _wrung:
                 var a0 := (_last_mouse - _center).angle()
-                var a1 := (event.position - _center).angle()
+                var a1: float = (event.position - _center).angle()
                 var d := a1 - a0
                 while d > PI:
                         d -= TAU

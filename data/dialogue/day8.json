@@ -1,0 +1,77 @@
+{
+  "day": 8,
+  "title": "八月十五日 · 小雨",
+  "date_text": "八月十五日 · 星期五",
+  "weather": "小雨 · 「想」字的三点水晕开了",
+  "note": "Day8「晕开的字」全量时间轴。新机关：ink_bloom（把晕开的字吹干——字回不来，但晕痕会留成小小的花）。LOG-12「晕开的部分，就当是说不出口的部分」= 全作题眼之一；数信 choice 的两个回答都是「藏起来的人」的口吻。",
+  "entries": [
+    { "type": "narrate", "text": "八月十五日，星期五。夏天还剩九天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "particles", "id": "rain" },
+    { "type": "tint", "id": "rain" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "入伏以来的第一场雨。不大，淅淅沥沥，把蝉声浇熄了一半。" },
+    { "type": "narrate", "text": "阁楼里，阿萤在写信。她把作业本翻过来垫在腿上，写几行，停下来，咬咬笔杆。" },
+    { "type": "say", "who": "小满", "text": "又在写作业？" },
+    { "type": "say", "who": "阿萤", "text": "不是作业。是信。" },
+    { "type": "say", "who": "小满", "text": "写给谁的？" },
+    { "type": "say", "who": "阿萤", "text": "十年后的爸爸妈妈。" },
+    { "type": "narrate", "text": "雨点打在窗纸上，屋里忽然只剩雨声。" },
+    { "type": "say", "who": "小满", "text": "……十年后？" },
+    { "type": "say", "who": "阿萤", "text": "嗯。十年后的他们，应该很老了，耳朵不太好，所以我要写得大声一点。" },
+    { "type": "narrate", "text": "她说「大声一点」的时候，把铅笔握得更用力了些。" },
+    { "type": "say", "who": "阿萤", "text": "哎呀。" },
+    { "type": "narrate", "text": "窗缝里飘进来一滴雨，正落在信纸上。「想」字的三点水洇开了，变成一小片雾。" },
+    { "type": "micro", "id": "ink_bloom" },
+
+    { "type": "say", "who": "阿萤", "text": "晕开了……我要不要重写一张？" },
+    { "type": "say", "who": "小满", "text": "不用。晕开的字，也算寄到了。收信的人看得懂。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥和我想的一样！晕开的部分，就当是说不出口的部分。" },
+    { "type": "log", "id": "LOG-12", "text": "晕开的部分，就当是说不出口的部分。——阿萤，八月十五日" },
+    { "type": "say", "who": "小满", "text": "这句话怪好的。可以印在邮局的门帘上。" },
+    { "type": "say", "who": "阿萤", "text": "不要。说出口的部分才印出来，说不出口的部分要晕着才对。" },
+
+    { "type": "narrate", "text": "她小心地把信纸吹干，夹进那个铁皮饼干盒。我瞥见盒子里已经摞了厚厚一叠。" },
+    {
+      "type": "choice",
+      "prompt": "铁皮盒的边角已经磨得发亮。阿萤按了按盒盖，像按住一个会飞走的梦。",
+      "options": [
+        { "text": "「数过了吗？我不问。到寄出去那天，你数给我听。」", "flags": { "count_later": true }, "nodes": [
+          { "type": "say", "who": "阿萤", "text": "好！到那天，我一封一封念给你听。" },
+          { "type": "say", "who": "阿萤", "text": "从第一封念到最后一封——中间不许催我吃饭。" },
+          { "type": "say", "who": "小满", "text": "念到最后饿了怎么办。" },
+          { "type": "say", "who": "阿萤", "text": "那你边吃边听。反正最后一封很短，一口就能吃完。" }
+        ] },
+        { "text": "「……你写了多少封了？」", "flags": { "count_asked": true }, "nodes": [
+          { "type": "say", "who": "阿萤", "text": "数过了吗？我不告诉你。到寄出去那天，你就知道啦。" },
+          { "type": "say", "who": "小满", "text": "跟我打哑谜是吧。" },
+          { "type": "say", "who": "阿萤", "text": "不是哑谜，是挂号信。重要的信，都要保密到寄出去的那一刻。" }
+        ] }
+      ]
+    },
+    { "type": "narrate", "text": "她把饼干盒塞回床板底下，动作轻得像在藏一只睡着的猫。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚，雨停了一阵。檐口的水还在滴，一滴，又一滴，数着拍子。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥，你看——天上的云在搬家。它们也要赶在台风前找好地方住。" },
+    { "type": "say", "who": "小满", "text": "云不住地方。云住天上。" },
+    { "type": "say", "who": "阿萤", "text": "那它们搬来搬去的，是搬什么呀？" },
+    { "type": "say", "who": "小满", "text": "……搬雨吧。把雨从这里搬到那里。" },
+    { "type": "say", "who": "阿萤", "text": "哦！那它们也是邮递员。" },
+    { "type": "narrate", "text": "她说得理直气壮。我没反驳。云是邮递员，萤火虫是邮递员，这条路上好像什么都在替谁送着什么。" },
+    { "type": "narrate", "text": "夜里，雨又下了起来。她趴在桌上写第八封信，台灯把她的影子钉在墙上，影子手里的铅笔一起一落。" },
+
+    { "type": "letter", "id": "letter08" },
+
+    { "type": "narrate", "text": "——八月十五日，星期五，小雨。" },
+    { "type": "narrate", "text": "「想」字晕开了。没说出口的部分，纸替她收着。" },
+    { "type": "narrate", "text": "离暴雨，还有九天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

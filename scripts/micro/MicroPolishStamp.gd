@@ -112,7 +112,7 @@ func _gui_input(event: InputEvent) -> void:
                         if _cloth_pos.distance_to(FACE_CENTER) > FACE_R + 26.0:
                                 _hint.text = "擦铜面，不是擦桌子。手放进来。"
         elif event is InputEventMouseMotion and _polishing:
-                var d := (event.position - _cloth_pos).length()
+                var d: float = (event.position - _cloth_pos).length()
                 if _cloth_pos.distance_to(FACE_CENTER) <= FACE_R + 18.0 and d > 0.5:
                         _progress = minf(_progress + d / NEED, 1.0)
                         _prog.text = "锈迹 %d%%" % int((1.0 - _progress) * 100.0)
@@ -206,5 +206,5 @@ class SceneDraw extends Control:
                         draw_circle(cp, 13.0, game.CLOTH)
                         draw_circle(cp, 13.0, Color(0.6, 0.58, 0.52, 0.5), false, 1.2)
                         for i in 3:
-                                var fa := TAU * float(i) / 3.0 + game._t * 2.0
+                                var fa: float = TAU * float(i) / 3.0 + game._t * 2.0
                                 draw_line(cp + Vector2(cos(fa), sin(fa)) * 6.0, cp + Vector2(cos(fa), sin(fa)) * 12.0, Color(0.7, 0.68, 0.62, 0.6), 1.2)

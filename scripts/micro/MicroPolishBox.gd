@@ -109,7 +109,7 @@ func _gui_input(event: InputEvent) -> void:
                 if event.pressed:
                         _cloth_pos = event.position
         elif event is InputEventMouseMotion and _polishing:
-                var d := (event.position - _cloth_pos).length()
+                var d: float = (event.position - _cloth_pos).length()
                 if d > 0.5:
                         _trail.append({ "pos": _cloth_pos, "life": 0.55 })
                         var hit := _spot_at(event.position)
@@ -164,7 +164,7 @@ class SceneDraw extends Control:
                 var stripes := 6
                 for i in stripes:
                         var k := float(i) / float(stripes)
-                        var col := game.BOX_RED_DARK.lerp(game.BOX_RED_LIGHT, 0.35 + 0.65 * sin(k * PI))
+                        var col: Color = game.BOX_RED_DARK.lerp(game.BOX_RED_LIGHT, 0.35 + 0.65 * sin(k * PI))
                         draw_rect(Rect2(body.position.x + body.size.x * k, body.position.y, body.size.x / stripes + 1.0, body.size.y), col, true)
                 # 腰线
                 draw_line(Vector2(body.position.x, body.position.y + body.size.y * 0.62), Vector2(body.position.x + body.size.x, body.position.y + body.size.y * 0.62), game.BOX_RED_DARK, 2.5)
@@ -185,7 +185,7 @@ class SceneDraw extends Control:
                                 var a := TAU * float(s) / 12.0
                                 var wob := 1.0 + 0.3 * sin(a * 2.4 + float(i) * 1.7)
                                 pts.append(sc + Vector2(cos(a), sin(a)) * sr * wob)
-                        var base := game.CHIP_BASE.lerp(game.BOX_RED_LIGHT, prog)
+                        var base: Color = game.CHIP_BASE.lerp(game.BOX_RED_LIGHT, prog)
                         draw_colored_polygon(pts, base)
                         if prog > 0.0:
                                 # 擦亮后的高光点

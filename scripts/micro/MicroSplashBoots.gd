@@ -132,8 +132,8 @@ func _gui_input(event: InputEvent) -> void:
                         if _splashed[i]:
                                 continue
                         var c: Vector2 = PUDDLES[i]
-                        var dx := (event.position.x - c.x) / PUDDLE_R.x
-                        var dy := (event.position.y - c.y) / PUDDLE_R.y
+                        var dx: float = (event.position.x - c.x) / PUDDLE_R.x
+                        var dy: float = (event.position.y - c.y) / PUDDLE_R.y
                         if dx * dx + dy * dy <= 1.0:
                                 _stomp(i, event.position)
                                 return
@@ -266,7 +266,7 @@ class SceneDraw extends Control:
                 if t > 0.0:
                         var tt := clampf(t * 1.15 - float(idx) * 0.12, 0.0, 1.0)
                         if tt >= 1.0:
-                                continue
+                                return
                         pos = base + Vector2(tt * 150.0, -tt * 130.0)
                         flap = sin(_wave_t * 16.0) * 6.0
                 # 身体
@@ -295,7 +295,7 @@ class SceneDraw extends Control:
                 draw_colored_polygon(sh, Color(0.05, 0.08, 0.10, 0.35))
                 # 左右两只靴（简化侧面：靴筒 + 靴头）
                 for side in [-1.0, 1.0]:
-                        var ox := side * 11.0
+                        var ox: float = side * 11.0
                         var leg_top := Vector2(ox - 6.0, -40.0)
                         var leg_bot := Vector2(ox + 6.0, -12.0)
                         # 靴筒

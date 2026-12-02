@@ -198,8 +198,8 @@ class SceneDraw extends Control:
                                 var tc: Vector2 = p + game.TARGET_OFF
                                 for s in 14:
                                         var a := TAU * float(s) / 14.0
-                                        var p1 := tc + Vector2(cos(a), sin(a)) * game.TARGET_R
-                                        var p2 := tc + Vector2(cos(a), sin(a)) * (game.TARGET_R - 3.0)
+                                        var p1: Vector2 = tc + Vector2(cos(a), sin(a)) * game.TARGET_R
+                                        var p2: Vector2 = tc + Vector2(cos(a), sin(a)) * (game.TARGET_R - 3.0)
                                         draw_line(p1, p2, Color(0.8, 0.45, 0.3, 0.65), 1.6)
                                 draw_circle(tc, 2.0, Color(0.8, 0.45, 0.3, 0.5))
                 # 已盖的章

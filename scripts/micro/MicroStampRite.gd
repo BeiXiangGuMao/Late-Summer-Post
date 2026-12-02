@@ -216,7 +216,7 @@ class SceneDraw extends Control:
                 var pr: Rect2 = game.PAD_RECT
                 draw_rect(Rect2(pr.position.x - 6, pr.position.y - 10, pr.size.x + 12, pr.size.y + 16), Color(0.24, 0.20, 0.18), true)
                 draw_rect(Rect2(pr.position.x - 6, pr.position.y - 10, pr.size.x + 12, pr.size.y + 16), Color(0.15, 0.13, 0.12), false, 1.5)
-                var ink_col := game.PAD_INK
+                var ink_col: Color = game.PAD_INK
                 if game._ink > 0.0:
                         ink_col = game.PAD_INK.lightened(0.25 * (1.0 - game._ink / 100.0) + (0.15 if game._ink > game.INK_OK_HI else 0.0))
                 draw_rect(pr, ink_col, true)
@@ -250,8 +250,8 @@ class SceneDraw extends Control:
                                 var tc: Vector2 = p + game.TARGET_OFF
                                 for s in 14:
                                         var a := TAU * float(s) / 14.0
-                                        var p1 := tc + Vector2(cos(a), sin(a)) * game.TARGET_R
-                                        var p2 := tc + Vector2(cos(a), sin(a)) * (game.TARGET_R - 3.0)
+                                        var p1: Vector2 = tc + Vector2(cos(a), sin(a)) * game.TARGET_R
+                                        var p2: Vector2 = tc + Vector2(cos(a), sin(a)) * (game.TARGET_R - 3.0)
                                         draw_line(p1, p2, Color(0.8, 0.45, 0.3, 0.65), 1.6)
                                 draw_circle(tc, 2.0, Color(0.8, 0.45, 0.3, 0.5))
 
