@@ -1,0 +1,115 @@
+{
+  "day": 5,
+  "title": "八月十二日 · 晴",
+  "date_text": "八月十二日 · 星期二",
+  "weather": "晴 · 夜里有一百盏小灯笼",
+  "note": "Day5「萤火虫之夜」全量时间轴。新机关：count_lights（数萤火虫）/ firefly_sign（指尖签收）。撤并会议与「送完了，就可以回家了」双线并进：制度在关门，她在提灯。",
+  "entries": [
+    { "type": "narrate", "text": "八月十二日，星期二。夏天还剩十二天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "老周把柜台擦了两遍。第二遍，擦得比第一遍慢得多。" },
+    { "type": "narrate", "text": "他换了那件出门才穿的旧衬衫，领口扣到最上面一颗，像要去参加一场很重要很隆重的谈判。" },
+    { "type": "say", "who": "老周", "text": "下午我去县里。撤并会议——这个局怎么办，今天定。" },
+    { "type": "say", "who": "小满", "text": "会开多久？" },
+    { "type": "say", "who": "老周", "text": "开到大家都不想说话为止。" },
+    { "type": "narrate", "text": "他走到门口，回头看了一眼那排绿色的信格，像看一个跟了他很多年的人。" },
+    { "type": "say", "who": "老周", "text": "店交给你。傍晚锁门，钥匙放老地方。" },
+    { "type": "sfx", "id": "bell" },
+    { "type": "narrate", "text": "门铃响过，店里安静得能听见吊扇转动的影子。" },
+    { "type": "say", "who": "阿萤", "text": "老周爷爷今天……好像不太高兴。" },
+    { "type": "say", "who": "小满", "text": "大人的事。走，下午我们提前锁店，自由了。" },
+    { "type": "say", "who": "阿萤", "text": "自由了！那我宣布：今晚，山坡，萤火虫！我算过了——十五天前它们大规模亮过一次，今晚是第二批！它们是全宇宙最守时的邮递员！" },
+    { "type": "say", "who": "小满", "text": "萤火虫还带排班的？" },
+    { "type": "say", "who": "阿萤", "text": "当然！而且今晚潮气重。萤火虫最喜欢潮气——潮气里有它们爱吃的……反正我喜欢。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚。我们收拾了蒲扇和一瓶凉白开。阿萤把两张蒲扇都背在自己背上，说这是她的行军装备。" },
+    {
+      "type": "choice",
+      "prompt": "进山的土路没有灯，天正在一点点黑下去。",
+      "options": [
+        { "text": "带手电筒。山里黑。", "flags": { "bring_light": true }, "nodes": [
+          { "type": "narrate", "text": "我从柜子底下翻出手电筒，拧了拧，还亮。把它揣进邮包。" },
+          { "type": "say", "who": "阿萤", "text": "嘟——扫兴。不过也好，手电筒一开，我们就成了山里最亮的一封信。" },
+          { "type": "say", "who": "小满", "text": "信不是用来照路的。" },
+          { "type": "say", "who": "阿萤", "text": "那信是用来干什么的？" },
+          { "type": "say", "who": "小满", "text": "……用来被送到的。" },
+          { "type": "say", "who": "阿萤", "text": "对！所以你今天也要把我送到山顶！" }
+        ] },
+        { "text": "不带。它们自己会亮。", "flags": { "trust_light": true }, "nodes": [
+          { "type": "narrate", "text": "我们摸黑上了山。阿萤走在我前面半步，雨靴踩过草叶，簌簌地响。" },
+          { "type": "say", "who": "阿萤", "text": "你看，不带灯也对——山路自己知道怎么走，草都替我们留了缝。" },
+          { "type": "say", "who": "小满", "text": "草要是没留呢？" },
+          { "type": "say", "who": "阿萤", "text": "那我就牵着你呀。你眼睛不好，我眼睛好。" },
+          { "type": "narrate", "text": "她在前面伸手过来，抓住了我的袖口。走得很稳。" }
+        ] }
+      ]
+    },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_hill" },
+    { "type": "transition", "kind": "reveal" },
+    { "type": "particles", "id": "fireflies" },
+
+    { "type": "narrate", "text": "天黑透了。起初什么都没有，只有虫鸣和凉白开瓶子里晃动的影子。" },
+    { "type": "narrate", "text": "然后，草丛里亮起了第一盏灯。" },
+    { "type": "micro", "id": "count_lights" },
+
+    { "type": "narrate", "text": "第二盏。第十盏。第一百盏。整个山坡像被谁撒了一把低低的星星。" },
+    { "type": "say", "who": "阿萤", "text": "……哥哥，你看它们，一闪，一闪的。" },
+    { "type": "say", "who": "小满", "text": "在发信号。" },
+    { "type": "say", "who": "阿萤", "text": "不是信号，是送信。萤火虫是提灯笼的邮递员。它们在送光的信，一封一封，送到草里面去。" },
+    { "type": "log", "id": "LOG-09", "text": "萤火虫是提灯笼的邮递员，它们在送光的信。——阿萤，八月十二日" },
+    { "type": "say", "who": "小满", "text": "那信送到哪？" },
+    { "type": "say", "who": "阿萤", "text": "送到明年呀。草记得住的，明年它们的孩子就会接着送。" },
+    { "type": "narrate", "text": "她伸出手，慢慢凑近离她最近的那一盏。" },
+    { "type": "say", "who": "阿萤", "text": "哥，帮我。手不许抖——我要签收它。" },
+    { "type": "micro", "id": "firefly_sign" },
+
+    { "type": "narrate", "text": "萤火虫在她的指尖亮了两下，飞走了。她朝它挥挥手，像送走一位很小的邮差。" },
+    { "type": "say", "who": "阿萤", "text": "签收成功。" },
+    { "type": "particles", "id": "none" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "下山的路上，她一直很安静。安静得不像她。蒲扇在她背上轻轻晃，一下，一下。" },
+    { "type": "narrate", "text": "快到家门口的时候，她突然拉住我的袖子。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥。萤火虫的光只能亮十几天，用完就没有了。你说，它们是结束了，还是送完了？" },
+    { "type": "say", "who": "小满", "text": "……送完了，就可以回家了。" },
+    { "type": "say", "who": "阿萤", "text": "嗯！我也这么觉得。" },
+    { "type": "narrate", "text": "她蹦跳着进了门。那晚的山坡上，她的影子小小的，被一百盏灯笼送回了家。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "夜里。台灯下，她把今晚的事写进第五封信。写到「一百盏」的时候，她数了数手指，又数了一遍。" },
+    { "type": "say", "who": "小满", "text": "那么暗，你数得清吗。" },
+    { "type": "say", "who": "阿萤", "text": "数不清。所以才要写信。写下来的，才算数清了的。" },
+    { "type": "narrate", "text": "她把笔帽按上，忽然想起什么似的，抬头看我。" },
+    { "type": "say", "who": "阿萤", "text": "哥。如果有一天，我也送完了……" },
+    { "type": "say", "who": "小满", "text": "送完什么？" },
+    { "type": "say", "who": "阿萤", "text": "……没什么！睡了睡了！明天我要吃两颗蛋，双黄的！" },
+    { "type": "narrate", "text": "她钻进被子，很快装出了睡着的样子。装得很像——只是被角在抖，因为她自己憋笑憋得厉害。" },
+    { "type": "letter", "id": "letter05" },
+
+    { "type": "narrate", "text": "——八月十二日，星期二，晴。" },
+    { "type": "narrate", "text": "山坡上，一百盏灯笼把她送回了家。" },
+    { "type": "narrate", "text": "总有一天，换她提灯。" },
+    { "type": "narrate", "text": "离暴雨，还有十二天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

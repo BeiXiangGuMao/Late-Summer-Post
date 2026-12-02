@@ -1,0 +1,45 @@
+{
+  "note": "角色数据卡：色彩规范 + AI 美术生成锚点（详见《立项规划书》AI 美术生产管线）。",
+  "palette": {
+    "奶油底": "#FFF4E0",
+    "蜜糖主色": "#F7B267",
+    "阿萤发绳（永不褪色）": "#FF8C42",
+    "雨靴黄（永不褪色）": "#FFD23F",
+    "Day13青灰": "#9BA8AB"
+  },
+  "characters": [
+    {
+      "name": "小满",
+      "role": "主角 / 邮递员（哥哥）",
+      "age": "13",
+      "look": "短发黑发，白短袖衬衫，藏青短裤，帆布邮包（磨旧，肩带缝过），运动鞋",
+      "voice_tone": "吐槽役，嘴硬心软；台词短，动作多",
+      "sprite": "assets/art/chars/xiaoman.png",
+      "name_color": "#F7B267"
+    },
+    {
+      "name": "阿萤",
+      "role": "核心 / 妹妹，写信人",
+      "age": "12",
+      "look": "黑色短发辫×2，橙色发绳 #FF8C42，碎花浅色连衣裙，黄色雨靴 #FFD23F（晴天也背着走）",
+      "voice_tone": "明亮、爱抬杠、句尾爱用感叹号；刀点台词全部收着说",
+      "sprite": "assets/art/chars/ayin.png",
+      "name_color": "#FF8C42",
+      "never_fade": ["hair_tie", "rain_boots"]
+    },
+    {
+      "name": "老周",
+      "role": "邮局局长",
+      "look": "灰白寸头，深绿制服洗得发白，算盘，报纸，秤砣",
+      "voice_tone": "话少，每句都有分量；台词全部短句",
+      "sprite": "无立绘（预览版）",
+      "name_color": "#8BA7AB"
+    },
+    {
+      "name": "邮票",
+      "role": "邮局橘猫，小满家的猫",
+      "look": "橘色虎斑，左耳缺一小角",
+      "sprite": "assets/art/props/cat.png"
+    }
+  ]
+}

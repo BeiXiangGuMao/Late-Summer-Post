@@ -1,0 +1,165 @@
+extends Node
+## 全局游戏状态（autoload：GameState）
+## 管理：天数、旗标、干预登记表、对话日志（LOG-01~13）、全局褪色度、存档与元数据。
+##
+## 褪色规范（Art Bible）：
+##   Day 1-9   饱和度 1.0（满饱和，奶油 #FFF4E0 / 蜜糖 #F7B267 全力发力）
+##   Day 10 起 每日 -8%，最低 0.76（Day13 青灰 #9BA8AB 基调）
+## 永不褪色例外（正式版逐资产处理，预览版由 fade_sat shader 统一近似）：
+##   阿萤的发绳 #FF8C42 / 雨靴 #FFD23F
+
+const GAME_TITLE := "夏末邮局"
+const VERSION := "v0.3 预览内测版 · Day1-5"
+const SAVE_PATH := "user://save.json"
+const META_PATH := "user://meta.json"
+const FEEDBACK_PATH := "user://feedback.json"
+
+const SAT_MIN := 0.68          # 褪色下限（Day13 青灰基调 #9BA8AB，与美术圣经一致）
+const FADE_START_DAY := 10     # 从第几天开始褪色
+const FADE_PER_DAY := 0.08     # 每日褪色量
+const LOG_TOTAL := 13          # LOG-01 ~ LOG-13
+
+## 日程表（冷开场基准：8/23 星期六 → Day1 = 八月八日 · 星期五）
+const DAY_NAMES := {
+        1: "八月八日", 2: "八月九日", 3: "八月十日", 4: "八月十一日",
+        5: "八月十二日", 6: "八月十三日", 7: "八月十四日", 8: "八月十五日",
+        9: "八月十六日", 10: "八月十七日", 11: "八月十八日", 12: "八月十九日",
+        13: "八月二十日", 14: "八月二十一日", 15: "八月二十二日", 16: "八月二十三日",
+}
+
+func day_name(day: int) -> String:
+        return String(DAY_NAMES.get(day, "夏末某日"))
+
+var current_day: int = 1
+var flags: Dictionary = {}
+var intervention_log: Array = []   # 干预登记表：[{day, action, result}]
+var log_collected: Array = []      # 对话日志：[{id, text}]
+var saturation: float = 1.0
+var cold_open_seen: bool = false
+
+# ---------- 旗标 ----------
+
+func has_flag(key: String) -> bool:
+        return bool(flags.get(key, false))
+
+func set_flag(key: String, value: Variant) -> void:
+        flags[key] = value
+
+# ---------- 对话日志 ----------
+
+func add_log(id: String, text: String) -> bool:
+        for e in log_collected:
+                if String(e.get("id", "")) == id:
+                        return false
+        log_collected.append({"id": id, "text": text})
+        return true
+
+func log_count() -> int:
+        return log_collected.size()
+
+# ---------- 干预登记表（6 项干预全部以角色逻辑失败） ----------
+
+func add_intervention(day: int, action: String, result: String) -> void:
+        intervention_log.append({"day": day, "action": action, "result": result})
+
+# ---------- 褪色公式 ----------
+
+func saturation_for_day(day: int) -> float:
+        if day < FADE_START_DAY:
+                return 1.0
+        return max(SAT_MIN, 1.0 - FADE_PER_DAY * float(day - FADE_START_DAY + 1))
+
+func set_day(day: int) -> void:
+        current_day = day
+        saturation = saturation_for_day(day)
+
+# ---------- 新游戏 ----------
+
+func new_game() -> void:
+        current_day = 1
+        flags = {}
+        intervention_log = []
+        log_collected = []
+        saturation = 1.0
+
+# ---------- 存档：撕日历（按天存档，撕下 = 保存） ----------
+
+func has_save() -> bool:
+        return FileAccess.file_exists(SAVE_PATH)
+
+func save_game() -> bool:
+        var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+        if f == null:
+                return false
+        var data := {
+                "day": current_day,
+                "flags": flags,
+                "intervention_log": intervention_log,
+                "log_collected": log_collected,
+                "saturation": saturation,
+                "version": VERSION,
+        }
+        f.store_string(JSON.stringify(data, "  "))
+        return true
+
+func load_game() -> bool:
+        if not FileAccess.file_exists(SAVE_PATH):
+                return false
+        var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+        var data = JSON.parse_string(f.get_as_text())
+        if typeof(data) != TYPE_DICTIONARY:
+                return false
+        current_day = int(data.get("day", 1))
+        flags = data.get("flags", {})
+        intervention_log = data.get("intervention_log", [])
+        log_collected = data.get("log_collected", [])
+        saturation = float(data.get("saturation", 1.0))
+        return true
+
+# ---------- 存档预览（标题界面显示撕到第几页） ----------
+
+func peek_save_day() -> int:
+        if not FileAccess.file_exists(SAVE_PATH):
+                return 0
+        var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+        if f == null:
+                return 0
+        var data = JSON.parse_string(f.get_as_text())
+        if typeof(data) != TYPE_DICTIONARY:
+                return 0
+        return int(data.get("day", 0))
+
+# ---------- 元数据（冷开场是否看过） ----------
+
+func _ready() -> void:
+        _load_meta()
+
+func _load_meta() -> void:
+        if not FileAccess.file_exists(META_PATH):
+                return
+        var f := FileAccess.open(META_PATH, FileAccess.READ)
+        var data = JSON.parse_string(f.get_as_text())
+        if typeof(data) == TYPE_DICTIONARY:
+                cold_open_seen = bool(data.get("cold_open_seen", false))
+
+func mark_cold_open_seen() -> void:
+        cold_open_seen = true
+        var f := FileAccess.open(META_PATH, FileAccess.WRITE)
+        if f != null:
+                f.store_string(JSON.stringify({"cold_open_seen": true}))
+
+# ---------- 内测反馈（预览版内置问卷，写入 user://feedback.json） ----------
+
+func save_feedback(answers: Dictionary) -> bool:
+        var f := FileAccess.open(FEEDBACK_PATH, FileAccess.WRITE)
+        if f == null:
+                return false
+        var data := {
+                "version": VERSION,
+                "day": current_day,
+                "log_count": log_count(),
+                "answers": answers,
+                "time": Time.get_datetime_string_from_system(false, true),
+        }
+        f.store_string(JSON.stringify(data, "  "))
+        return true

@@ -1,0 +1,33 @@
+; Engine configuration file.
+; 夏末邮局 —— 预览内测版 v0.1
+; 引擎要求：Godot 4.3 及以上（兼容渲染器，低配机器与网页导出友好）
+
+config_version=5
+
+[application]
+
+config/name="夏末邮局"
+config/description="一款关于信、夏天与告别的叙事游戏。告知式宿命：她的死期在第一分钟公开。"
+run/main_scene="res://scenes/Title.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/autoload/GameState.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
+DialogueManager="*res://scripts/autoload/DialogueManager.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

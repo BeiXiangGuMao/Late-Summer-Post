@@ -1,0 +1,107 @@
+{
+  "day": 4,
+  "title": "八月十一日 · 晴",
+  "date_text": "八月十一日 · 星期一",
+  "weather": "晴 · 门口多了一双鞋尖朝河的雨靴",
+  "note": "Day4「黄色雨靴」全量时间轴。新机关：wash_bag（河沙搓邮包）/ splash_boots（踩水开花）。门口摆雨靴的选择 = 藏雨靴干预的预演（干预系统自第 6 日解锁）；「鞋尖朝河」= 台风日近道的伏笔。",
+  "entries": [
+    { "type": "narrate", "text": "八月十一日，星期一。夏天还剩十三天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "清晨。门后传来「啪嗒、啪嗒」的响声，节奏规整，像一支正在彩排的鼓队。" },
+    { "type": "narrate", "text": "阿萤穿着新装备，在镜子前走了三个来回。一步三响，鞋面亮得反光。" },
+    { "type": "say", "who": "阿萤", "text": "看！哥哥用第一个月工钱买的！黄色的！亮晶晶的！" },
+    { "type": "say", "who": "小满", "text": "今天没下雨，穿什么雨靴。" },
+    { "type": "say", "who": "阿萤", "text": "雨靴不是下雨才穿的。雨靴是要准备好的。" },
+    { "type": "log", "id": "LOG-07", "text": "雨靴不是下雨才穿的，雨靴是要准备好的。——阿萤，八月十一日" },
+    { "type": "say", "who": "阿萤", "text": "万一它突然想开花了呢？" },
+    { "type": "say", "who": "小满", "text": "……好，出班。别踩水。" },
+    { "type": "narrate", "text": "她答应得很响亮。响亮得我一整天都在为这句话付出代价。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "邮局。老周把那只帆布邮包从挂钩上摘下来，掂了掂，像医生掂病人的手腕。" },
+    { "type": "say", "who": "老周", "text": "包上全是邮戳墨。拿去河里，用石缝里的细沙搓。晚班邮车来取之前，晾干它。" },
+    { "type": "say", "who": "小满", "text": "洗包也算活儿吗。" },
+    { "type": "say", "who": "老周", "text": "算。包干净了，信住着才舒服。" },
+    { "type": "sfx", "id": "bell" },
+    { "type": "narrate", "text": "门口探进来半个脑袋，和一双黄色的雨靴尖。" },
+    { "type": "say", "who": "阿萤", "text": "老周爷爷！我穿雨靴了！我可以下深水！" },
+    { "type": "say", "who": "老周", "text": "更不行了。穿着雨靴的人，胆子最大，水最欺负胆子大的。" },
+    { "type": "narrate", "text": "他把邮包塞进我怀里，顺手把阿萤往屋里捞了半步，离门槛远一点。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_river" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "河滩。柳树的影子铺在水面上，水清得能数出石头的纹路。白鹭站在浅滩的石头上，一动不动，像两支没拆封的白邮筒。" },
+    { "type": "say", "who": "小满", "text": "你在我看得见的地方玩。听见没有。" },
+    { "type": "say", "who": "阿萤", "text": "听得见～（她已经在挑水洼了）" },
+    { "type": "narrate", "text": "我蹲在上游，把邮包按进浅水里。老周说得对——石缝里的细沙最会吃墨渍。" },
+    { "type": "micro", "id": "wash_bag" },
+
+    { "type": "say", "who": "小满", "text": "……好了。墨淡了，就是邮包多了一股河腥味。" },
+    { "type": "say", "who": "阿萤", "text": "那是夏天的味道。信住着才舒服——老周爷爷的原话。" },
+    { "type": "narrate", "text": "她没闲着。她在下游挑了一片最浅的滩，盯着看了半天，像在挑一个对手。" },
+    { "type": "say", "who": "阿萤", "text": "哥，我要开工了。你看好邮包，别让它跑了。" },
+    { "type": "micro", "id": "splash_boots" },
+
+    { "type": "narrate", "text": "水花溅起半人高，惊飞了石头上的两只白鹭。她一个人开了半个小时的「花」，笑得比水声还响。" },
+    { "type": "say", "who": "小满", "text": "全村最吵的雨。" },
+    { "type": "say", "who": "阿萤", "text": "这是夸奖吧？是夸奖吧！" },
+    { "type": "narrate", "text": "回来的时候，她的裤脚全湿了，雨靴里晃着水。每走一步，都咕叽一声。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚的巷子。到家后，她把雨靴倒在门口沥水，然后搬了小板凳，坐在旁边守着它们晾干。" },
+    { "type": "narrate", "text": "晾干了。她把雨靴摆在门口最正中的位置，鞋尖朝外，摆得端端正正，像摆一双水晶鞋。" },
+    {
+      "type": "choice",
+      "prompt": "两只黄色雨靴，端端正正，占据了门口最中央的位置。",
+      "options": [
+        { "text": "摆都摆了。随她去。", "flags": { "boots_door": true }, "nodes": [
+          { "type": "narrate", "text": "我没动它们。反正明天一早，她还会蹲下来检查一遍的。" },
+          { "type": "say", "who": "阿萤", "text": "哥，明天要是我不在家，雨靴帮我看着门口。" },
+          { "type": "say", "who": "小满", "text": "你去哪？" },
+          { "type": "say", "who": "阿萤", "text": "不知道呀。但雨靴得先在门口等着，这样我随时都能出发。" }
+        ] },
+        { "text": "鞋里全是水。悄悄摆回鞋架去。", "flags": { "boots_shelf": true }, "nodes": [
+          { "type": "narrate", "text": "趁她去洗漱，我把两只雨靴拎回鞋架，倒了水，拿布擦干。" },
+          { "type": "narrate", "text": "第二天一早，它们又端端正正回到了门口正中央。鞋底下，多了一块叠得方方正正的垫布。" },
+          { "type": "say", "who": "阿萤", "text": "有人动过我的雨靴。" },
+          { "type": "say", "who": "小满", "text": "……是风。" },
+          { "type": "say", "who": "阿萤", "text": "风还顺手垫了块布呀。" },
+          { "type": "narrate", "text": "她把雨靴重新摆正，这次在鞋面上各压了一颗小石子，像盖了两枚小小的邮戳。" }
+        ] }
+      ]
+    },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "那晚她洗完澡，头发湿漉漉地趴在桌上写作业。写着写着睡着了，笔滚到地上，在地板上敲了很小的一声。" },
+    { "type": "narrate", "text": "我把作业本轻轻抽出来。最后一页画着两个小人：高的一个背着邮包，矮的一个举着伞。" },
+    { "type": "narrate", "text": "底下写着一行小字：「哥哥的夏天有两件事：盖邮戳，和我。」" },
+    { "type": "log", "id": "LOG-08", "text": "哥哥的夏天有两件事：盖邮戳，和我。——阿萤，作业本最后一页" },
+    { "type": "narrate", "text": "我盯着那行字看了很久，把本子合上，放回原位，什么也没说。" },
+    { "type": "say", "who": "小满", "text": "……盖邮戳。" },
+    { "type": "narrate", "text": "油墨的味道混着头发湿漉漉的水汽。窗外，晾衣绳上的衬衫被晚风吹得鼓起来，像一面软软的帆。" },
+    { "type": "letter", "id": "letter04" },
+
+    { "type": "narrate", "text": "——八月十一日，星期一，晴。" },
+    { "type": "narrate", "text": "门口多了一双黄色的雨靴。摆得很正，鞋尖朝着河的方向。" },
+    { "type": "narrate", "text": "离暴雨，还有十三天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

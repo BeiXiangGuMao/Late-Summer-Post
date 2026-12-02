@@ -1,0 +1,99 @@
+{
+  "day": 3,
+  "title": "八月十日 · 晴转多云",
+  "date_text": "八月十日 · 星期日",
+  "weather": "晴转多云 · 收音机说台风在两千公里外",
+  "note": "Day3「邮票本与收音机」全量时间轴。新机关：stamp_album（数邮票）/ cancel_stamp（盖邮戳）。台风新闻首次进店（告知式宿命：听众知道它意味着什么，角色不知道）。",
+  "entries": [
+    { "type": "narrate", "text": "八月十日，星期日。夏天还剩十四天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "老周一早就锁了抽屉，换上那件洗得发白的外出制服。" },
+    { "type": "say", "who": "老周", "text": "县里的会，八点半点名。店，交给你半天。" },
+    { "type": "say", "who": "小满", "text": "有什么要注意的吗？" },
+    { "type": "say", "who": "老周", "text": "汇款单按日子排。章要落在纸上。别的不用你操心。" },
+    { "type": "narrate", "text": "他走到门口，又回头补了一句：" },
+    { "type": "say", "who": "老周", "text": "小满。纸比记性可靠。今天也一样。" },
+    { "type": "narrate", "text": "门铃响了一下，又安静下来。店里只剩下吊扇，和我，和柜台角落那台老收音机。" },
+
+    { "type": "sfx", "id": "radio" },
+    { "type": "narrate", "text": "九点整，收音机响了。先是沙沙的调频声，然后是一个很平稳的播报声：" },
+    { "type": "narrate", "text": "「……今年第九号台风，已于昨夜在西太平洋洋面生成。目前中心距离我国沿海约两千公里，预计下周……」" },
+    {
+      "type": "choice",
+      "prompt": "收音机在柜台角落嗡嗡响着。",
+      "options": [
+        { "text": "关掉。台风离得远，先忙正事。", "flags": { "radio_off": true }, "nodes": [
+          { "type": "narrate", "text": "我把旋钮拧到底。播报声断在半截，店里恢复了吊扇的风声。" },
+          { "type": "say", "who": "小满", "text": "两千公里。走路要二十天，邮车也要三天。远着呢。" },
+          { "type": "narrate", "text": "我把收音机推回柜台角。它安安静静的，像个打盹的老人。" }
+        ] },
+        { "text": "让它放着。店里太安静了。", "flags": { "radio_on": true }, "nodes": [
+          { "type": "narrate", "text": "我让它继续响。播报声混着吊扇声，反而把蝉声衬得更亮了。" },
+          { "type": "say", "who": "小满", "text": "两千公里。远着呢。" },
+          { "type": "narrate", "text": "播报换成了一首老歌。跑调的部分，是收音机自己的。" }
+        ] }
+      ]
+    },
+    { "type": "narrate", "text": "开始理存根。按日子，一张一张。老周说得对，纸比记性可靠——上午的事，写到中午就有点模糊了。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "下午两点，门铃响。阿萤抱着她的铁皮饼干盒进来，盒子底下还夹着一本册子。" },
+    { "type": "say", "who": "阿萤", "text": "借柜台一角用用。邮局的桌子比家里的平。" },
+    { "type": "say", "who": "小满", "text": "又写信？" },
+    { "type": "say", "who": "阿萤", "text": "今天不写。今天办正事——数邮票！" },
+    { "type": "narrate", "text": "她把册子摊开。那是一本邮票本，九岁那年开始攒的，塑料膜被手指摩挲得发亮。" },
+    { "type": "micro", "id": "stamp_album" },
+
+    { "type": "say", "who": "阿萤", "text": "七张，一张都不少。" },
+    { "type": "narrate", "text": "她把那张萤火虫邮票小心地放回最后一页，压平，又压了一遍。" },
+    { "type": "say", "who": "阿萤", "text": "这张是去年在县城买的，五毛。要办大事的那天，才能用。" },
+    { "type": "say", "who": "小满", "text": "什么大事，神神秘秘的。" },
+    { "type": "say", "who": "阿萤", "text": "等我办成了，第一个告诉你。比告诉婆婆还早。" },
+    { "type": "narrate", "text": "她说这话的时候，把邮票本抱在怀里，像抱着一张藏宝图。" },
+
+    { "type": "narrate", "text": "老周留了三张作废的单据在抽屉里，纸条上写：练。" },
+    { "type": "say", "who": "阿萤", "text": "老周爷爷练你呢。来，我帮你数着！" },
+    { "type": "micro", "id": "cancel_stamp" },
+
+    { "type": "say", "who": "阿萤", "text": "哥哥盖的邮戳最好看，像小太阳。以后我要是有很重要的信，就让哥哥来盖。" },
+    { "type": "log", "id": "LOG-06", "text": "哥哥盖的邮戳最好看，像小太阳。——阿萤，八月十日" },
+    { "type": "say", "who": "小满", "text": "很重要的信……寄给谁？" },
+    { "type": "say", "who": "阿萤", "text": "保密。反正是很重要很重要的人。" },
+    { "type": "narrate", "text": "她把三张练戳的单据叠好收进饼干盒。我问收废纸干什么，她说，这也是纸，纸比记性可靠。" },
+    { "type": "say", "who": "小满", "text": "老周的话你倒是记得牢。" },
+    { "type": "say", "who": "阿萤", "text": "有道理的话，一句都不许漏。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "晚上，阁楼。她趴在桌上写信，台灯把她和影子一起钉在墙上。" },
+    { "type": "say", "who": "小满", "text": "今天第三封了？" },
+    { "type": "say", "who": "阿萤", "text": "嗯。写下来的日子，弄不丢。" },
+    { "type": "narrate", "text": "写到一半，她忽然抬起头。" },
+    { "type": "say", "who": "阿萤", "text": "哥，收音机说的台风——两千公里，有多远？" },
+    { "type": "say", "who": "小满", "text": "很远。" },
+    { "type": "say", "who": "阿萤", "text": "比邮差跑一年还远吗？" },
+    { "type": "say", "who": "小满", "text": "差不多。" },
+    { "type": "say", "who": "阿萤", "text": "那正好。等它走到这儿，我的大事早就办完了。" },
+    { "type": "narrate", "text": "她说完低下头继续写，笔尖沙沙的，像很小的一条船在很宽的水上。" },
+    { "type": "narrate", "text": "我当时只当是小孩子算数。后来每一次想起这句话，我都要重新算一遍她算过的题。" },
+    { "type": "letter", "id": "letter03" },
+
+    { "type": "narrate", "text": "——八月十日，星期日，晴转多云。" },
+    { "type": "narrate", "text": "收音机说，台风在两千公里外。" },
+    { "type": "narrate", "text": "没有人觉得它和这个小邮局有什么关系。" },
+    { "type": "narrate", "text": "除了那个在日历上画圆点的姑娘。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "day": 1,
+  "title": "八月八日 · 晴",
+  "date_text": "八月八日 · 星期五",
+  "weather": "晴 · 早晨有双黄蛋",
+  "note": "Day1 垂直切片全量时间轴。冷开场（死期告知）在 Title 场景播放，此处从清晨开始。条目类型见《开发教程》第 3 章。",
+  "entries": [
+    { "type": "narrate", "text": "八月八日，星期五。夏天还剩十六天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "transition", "kind": "reveal" },
+    { "type": "sfx", "id": "bell" },
+
+    { "type": "narrate", "text": "晨光把窗帘染成蜂蜜的颜色。闹钟在枕头边一声一声地响。" },
+    { "type": "narrate", "text": "今天是我在巷口邮局当邮递员的，第一百天。" },
+
+    {
+      "type": "choice",
+      "options": [
+        { "text": "按掉闹钟，再躺五分钟。", "flags": { "lazy_morning": true } },
+        { "text": "立刻爬起来。", "flags": { "lazy_morning": false } }
+      ]
+    },
+
+    { "type": "set", "flags": { "met_ayin_today": true } },
+    { "type": "narrate", "text": "厨房传来锅铲和油星子的声音，还有跑调的哼歌。" },
+
+    { "type": "say", "who": "阿萤", "text": "哥——！你再不起来，你的百年庆典就要变成千年纪念日了！" },
+    { "type": "say", "who": "小满", "text": "来了来了……谁家庆典是煎蛋味的。" },
+    { "type": "say", "who": "阿萤", "text": "双黄！我给你煎的双黄蛋。百年一遇，配百年一天。" },
+    { "type": "narrate", "text": "她把盘子推过来的时候，辫子上的橙色发绳晃了一下。像一颗小小的太阳。" },
+
+    { "type": "say", "who": "阿萤", "text": "快吃快吃，凉了就不算庆典了。" },
+    { "type": "say", "who": "小满", "text": "嗯。……好吃。" },
+    { "type": "say", "who": "阿萤", "text": "那当然，我煎蛋的功夫，邮局第二。" },
+    { "type": "say", "who": "小满", "text": "第一是谁？" },
+    { "type": "say", "who": "阿萤", "text": "邮票。它负责把碗舔干净，算售后服务。" },
+
+    { "type": "narrate", "text": "门口立着一把还湿着的伞。昨夜落了雨，伞面还在滴水。" },
+    { "type": "say", "who": "阿萤", "text": "伞还在滴水呢。拧干挂到门后去嘛，潮潮的。" },
+    { "type": "micro", "id": "umbrella" },
+
+    { "type": "say", "who": "阿萤", "text": "好啦，伞乖了，你也乖了。" },
+    { "type": "say", "who": "小满", "text": "伞又不会自己走。" },
+    { "type": "say", "who": "阿萤", "text": "会哦。你不挂好它，它就偷偷跟着你出门，然后淋你一整天。" },
+
+    { "type": "sfx", "id": "paper" },
+    { "type": "narrate", "text": "门外传来挠门声。很有节奏，像在敲门。" },
+    { "type": "say", "who": "阿萤", "text": "邮票来了！它每天巡逻完整条巷子，第一站总是我们家。" },
+    { "type": "micro", "id": "feed_cat" },
+
+    { "type": "say", "who": "阿萤", "text": "它今天吃了三勺。它知道今天有好事。" },
+    { "type": "say", "who": "小满", "text": "它只知道猫粮。" },
+    { "type": "say", "who": "阿萤", "text": "哥，猫和人是一样的——它们都会记得，谁对它们好。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "none" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "巷子里都是晾衣绳和西瓜的甜味。自行车铃从很远的地方响过来，又响过去。" },
+    { "type": "say", "who": "阿萤", "text": "我跟你一起去邮局！" },
+    { "type": "say", "who": "小满", "text": "你不用帮我占座，邮局没有躺椅。" },
+    { "type": "say", "who": "阿萤", "text": "有的。你不在的时候，那就是我的躺椅。" },
+    { "type": "say", "who": "小满", "text": "……那是邮局唯一的椅子。" },
+    { "type": "say", "who": "阿萤", "text": "所以我说「我的」呀。" },
+
+    { "type": "bg", "id": "bg_office" },
+    { "type": "sfx", "id": "bell" },
+
+    { "type": "narrate", "text": "邮局的绿漆门框掉了一块漆，露出底下更旧的一层绿。老周已经把第一车信摆上了台。" },
+    { "type": "say", "who": "老周", "text": "哟，百日照上班，准时得像盖章。" },
+    { "type": "say", "who": "小满", "text": "周叔，今天有什么大件吗？" },
+    { "type": "sfx", "id": "paper" },
+    { "type": "say", "who": "老周", "text": "大件没有。大事有一件——报上说，下周里可能有台风。" },
+    { "type": "say", "who": "小满", "text": "台风天才没人寄信呢。" },
+    { "type": "say", "who": "老周", "text": "你可说错了。越是那样的日子，越有人有非寄不可的信。" },
+    { "type": "narrate", "text": "他把报纸折起来，压在了秤砣底下。秤砣压不住的那一角，翘在外面。" },
+
+    { "type": "say", "who": "老周", "text": "来，今天第一车。蓝戳送近郊，红戳送本市，绿戳交乡邮班车。" },
+    { "type": "micro", "id": "sort_letters" },
+
+    { "type": "say", "who": "老周", "text": "手脚利索。第一百天，出师了。" },
+    { "type": "narrate", "text": "他从抽屉里摸出一枚旧邮戳，在我的手背上轻轻敲了一下。" },
+    { "type": "sfx", "id": "stamp" },
+    { "type": "say", "who": "小满", "text": "这算什么章啊。" },
+    { "type": "say", "who": "老周", "text": "邮局最重要的章，从来不是盖在信上的。" },
+    {
+      "type": "log",
+      "id": "LOG-01",
+      "text": "邮局最重要的章，从来不是盖在信上的。——老周，八月八日"
+    },
+    { "type": "say", "who": "老周", "text": "好了，出班吧。天热，慢点骑。" },
+
+    { "type": "sfx", "id": "bell" },
+    { "type": "say", "who": "阿萤", "text": "哥！给你活儿！" },
+    { "type": "say", "who": "小满", "text": "什么活儿？" },
+    { "type": "say", "who": "阿萤", "text": "第一封！我写的第一封信。收信人保密，邮费是一个布丁。" },
+    { "type": "say", "who": "小满", "text": "……布丁可以赊账吗。" },
+    { "type": "say", "who": "阿萤", "text": "不可以！邮局的规矩。" },
+
+    { "type": "letter", "id": "letter01" },
+
+    { "type": "say", "who": "小满", "text": "收信人保密？那我往哪儿送。" },
+    { "type": "say", "who": "阿萤", "text": "往……往夏天送嘛。反正你总会送到的。" },
+    { "type": "narrate", "text": "她把信塞进我的邮包最里层，又拍了两下，像把它安顿好。" },
+    { "type": "say", "who": "阿萤", "text": "以后我每天都写一封，你要每天送一封。谁先断掉，谁洗一个月的碗。" },
+    { "type": "say", "who": "小满", "text": "就这么定了。拉钩。" },
+    { "type": "say", "who": "阿萤", "text": "拉钩，盖章——诶，你手上已经有章了。" },
+    { "type": "narrate", "text": "我们笑了很久。老周假装没看见，继续在台子后面敲他的算盘。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚的巷子把影子拉得很长。晾衣绳上的衬衫慢慢变成金色的。" },
+    { "type": "say", "who": "阿萤", "text": "哥，今天真是个好日子。" },
+    { "type": "say", "who": "小满", "text": "嗯，一百天而已，别夸了。" },
+    { "type": "say", "who": "阿萤", "text": "不是因为一百天。是因为——今天的天气，也是第一百天里最好的。" },
+    {
+      "type": "log",
+      "id": "LOG-02",
+      "text": "今天的天气，也是第一百天里最好的。——阿萤，八月八日"
+    },
+    { "type": "narrate", "text": "她在巷口回头，朝我晃了晃手上的橙色发绳。" },
+
+    { "type": "narrate", "text": "——八月八日，星期五，晴。" },
+    { "type": "narrate", "text": "没有人知道暴雨什么时候来。" },
+    { "type": "narrate", "text": "第一封信，贴着舍不得用的邮票，在邮包最里层，安安稳稳。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}
