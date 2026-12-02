@@ -50,158 +50,159 @@ var day_weather: String = ""          # 当前日 JSON 的 weather（撕日历�
 var _pending_options: Array = []      # choice 挂起期间的选项缓存
 
 func start_day(day: int) -> bool:
-	var path := "res://data/dialogue/day%d.json" % day
-	if not FileAccess.file_exists(path):
-		push_warning("DialogueManager: 找不到时间轴 %s" % path)
-		return false
-	var f := FileAccess.open(path, FileAccess.READ)
-	var data = JSON.parse_string(f.get_as_text())
-	if typeof(data) != TYPE_DICTIONARY:
-		push_warning("DialogueManager: 时间轴解析失败 %s" % path)
-		return false
-	day_title = String(data.get("title", ""))
-	day_date_text = String(data.get("date_text", ""))
-	day_weather = String(data.get("weather", "晴"))
-	entries = data.get("entries", [])
-	index = 0
-	_branch_stack = []
-	active = true
-	waiting_interactive = false
-	_pending_options = []
-	_step()
-	return true
+        var path := "res://data/dialogue/day%d.json" % day
+        if not FileAccess.file_exists(path):
+                push_warning("DialogueManager: 找不到时间轴 %s" % path)
+                return false
+        var f := FileAccess.open(path, FileAccess.READ)
+        var data = JSON.parse_string(f.get_as_text())
+        if typeof(data) != TYPE_DICTIONARY:
+                push_warning("DialogueManager: 时间轴解析失败 %s" % path)
+                return false
+        day_title = String(data.get("title", ""))
+        day_date_text = String(data.get("date_text", ""))
+        day_weather = String(data.get("weather", "晴"))
+        entries = data.get("entries", [])
+        index = 0
+        _branch_stack = []
+        active = true
+        waiting_interactive = false
+        _pending_options = []
+        _step()
+        return true
 
 func stop() -> void:
-	active = false
-	waiting_interactive = false
+        active = false
+        waiting_interactive = false
+        _pending_options = []
 
 ## 当前生效的时间轴层（分支优先）与位置。
 func _cur_list() -> Array:
-	if _branch_stack.size() > 0:
-		return _branch_stack[-1]["entries"]
-	return entries
+        if _branch_stack.size() > 0:
+                return _branch_stack[-1]["entries"]
+        return entries
 
 func _cur_index() -> int:
-	if _branch_stack.size() > 0:
-		return int(_branch_stack[-1]["index"])
-	return index
+        if _branch_stack.size() > 0:
+                return int(_branch_stack[-1]["index"])
+        return index
 
 func _cur_advance() -> void:
-	if _branch_stack.size() > 0:
-		_branch_stack[-1]["index"] = int(_branch_stack[-1]["index"]) + 1
-	else:
-		index += 1
+        if _branch_stack.size() > 0:
+                _branch_stack[-1]["index"] = int(_branch_stack[-1]["index"]) + 1
+        else:
+                index += 1
 
 ## 处理当前条目；线性条目处理完立刻 +1 继续扫描，
 ## 直到遇到 say / narrate（等待玩家推进）或阻塞交互（等待 resume/choose）。
 func _step() -> void:
-	if not active:
-		return
-	while true:
-		var list := _cur_list()
-		var idx := _cur_index()
-		if idx >= list.size():
-			if _branch_stack.size() > 0:
-				_branch_stack.pop_back()   # 分支走完，回到上一层继续
-				continue
-			active = false
-			timeline_finished.emit()
-			return
-		var e: Dictionary = list[idx]
-		var t := String(e.get("type", ""))
-		match t:
-			"say":
-				line_started.emit(String(e.get("who", "")), String(e.get("text", "")), "say")
-				return
-			"narrate":
-				line_started.emit("", String(e.get("text", "")), "narrate")
-				return
-			"bg":
-				request_bg.emit(String(e.get("id", "")))
-				_cur_advance()
-			"tint":
-				request_tint.emit(String(e.get("id", "")))
-				_cur_advance()
-			"bgm":
-				request_bgm.emit(String(e.get("id", "")))
-				_cur_advance()
-			"sfx":
-				request_sfx.emit(String(e.get("id", "")))
-				_cur_advance()
-			"particles":
-				request_particles.emit(String(e.get("id", "none")))
-				_cur_advance()
-			"transition":
-				request_transition.emit(String(e.get("kind", "")))
-				_cur_advance()
-			"set":
-				var fl: Dictionary = e.get("flags", {})
-				for k in fl.keys():
-					GameState.set_flag(String(k), fl[k])
-				_cur_advance()
-			"intervention":
-				GameState.add_intervention(
-					int(e.get("day", GameState.current_day)),
-					String(e.get("action", "")),
-					String(e.get("result", ""))
-				)
-				_cur_advance()
-			"log":
-				GameState.add_log(String(e.get("id", "")), String(e.get("text", "")))
-				log_collected.emit(String(e.get("id", "")), String(e.get("text", "")))
-				_cur_advance()
-			"micro":
-				_cur_advance()
-				waiting_interactive = true
-				request_micro.emit(String(e.get("id", "")))
-				return
-			"letter":
-				_cur_advance()
-				waiting_interactive = true
-				request_letter.emit(String(e.get("id", "")))
-				return
-			"choice":
-				_cur_advance()
-				waiting_interactive = true
-				_pending_options = e.get("options", [])
-				choices_available.emit(_pending_options)
-				return
-			"end":
-				active = false
-				_branch_stack = []
-				day_ended.emit()
-				return
-			_:
-				push_warning("DialogueManager: 未知条目类型「%s」，已跳过" % t)
-				_cur_advance()
+        if not active:
+                return
+        while true:
+                var list := _cur_list()
+                var idx := _cur_index()
+                if idx >= list.size():
+                        if _branch_stack.size() > 0:
+                                _branch_stack.pop_back()   # 分支走完，回到上一层继续
+                                continue
+                        active = false
+                        timeline_finished.emit()
+                        return
+                var e: Dictionary = list[idx]
+                var t := String(e.get("type", ""))
+                match t:
+                        "say":
+                                line_started.emit(String(e.get("who", "")), String(e.get("text", "")), "say")
+                                return
+                        "narrate":
+                                line_started.emit("", String(e.get("text", "")), "narrate")
+                                return
+                        "bg":
+                                request_bg.emit(String(e.get("id", "")))
+                                _cur_advance()
+                        "tint":
+                                request_tint.emit(String(e.get("id", "")))
+                                _cur_advance()
+                        "bgm":
+                                request_bgm.emit(String(e.get("id", "")))
+                                _cur_advance()
+                        "sfx":
+                                request_sfx.emit(String(e.get("id", "")))
+                                _cur_advance()
+                        "particles":
+                                request_particles.emit(String(e.get("id", "none")))
+                                _cur_advance()
+                        "transition":
+                                request_transition.emit(String(e.get("kind", "")))
+                                _cur_advance()
+                        "set":
+                                var fl: Dictionary = e.get("flags", {})
+                                for k in fl.keys():
+                                        GameState.set_flag(String(k), fl[k])
+                                _cur_advance()
+                        "intervention":
+                                GameState.add_intervention(
+                                        int(e.get("day", GameState.current_day)),
+                                        String(e.get("action", "")),
+                                        String(e.get("result", ""))
+                                )
+                                _cur_advance()
+                        "log":
+                                GameState.add_log(String(e.get("id", "")), String(e.get("text", "")))
+                                log_collected.emit(String(e.get("id", "")), String(e.get("text", "")))
+                                _cur_advance()
+                        "micro":
+                                _cur_advance()
+                                waiting_interactive = true
+                                request_micro.emit(String(e.get("id", "")))
+                                return
+                        "letter":
+                                _cur_advance()
+                                waiting_interactive = true
+                                request_letter.emit(String(e.get("id", "")))
+                                return
+                        "choice":
+                                _cur_advance()
+                                waiting_interactive = true
+                                _pending_options = e.get("options", [])
+                                choices_available.emit(_pending_options)
+                                return
+                        "end":
+                                active = false
+                                _branch_stack = []
+                                day_ended.emit()
+                                return
+                        _:
+                                push_warning("DialogueManager: 未知条目类型「%s」，已跳过" % t)
+                                _cur_advance()
 
 ## 玩家点击推进当前台词：走过当前条目，再处理下一条。
 func advance() -> void:
-	if not active or waiting_interactive or input_locked:
-		return
-	_cur_advance()
-	_step()
+        if not active or waiting_interactive or input_locked:
+                return
+        _cur_advance()
+        _step()
 
 ## 玩家选择了某个选项（由主场景的对话框回调）。
 ## 选项可带 flags（写旗标）与 nodes（内联分支时间轴，走完回主线）。
 func choose(option_index: int) -> void:
-	if not waiting_interactive:
-		return
-	waiting_interactive = false
-	if option_index >= 0 and option_index < _pending_options.size():
-		var opt: Dictionary = _pending_options[option_index]
-		var fl: Dictionary = opt.get("flags", {})
-		for k in fl.keys():
-			GameState.set_flag(String(k), fl[k])
-		var nodes = opt.get("nodes", [])
-		if nodes is Array and nodes.size() > 0:
-			_branch_stack.append({ "entries": nodes, "index": 0 })
-	_pending_options = []
-	_step()
+        if not waiting_interactive:
+                return
+        waiting_interactive = false
+        if option_index >= 0 and option_index < _pending_options.size():
+                var opt: Dictionary = _pending_options[option_index]
+                var fl: Dictionary = opt.get("flags", {})
+                for k in fl.keys():
+                        GameState.set_flag(String(k), fl[k])
+                var nodes = opt.get("nodes", [])
+                if nodes is Array and nodes.size() > 0:
+                        _branch_stack.append({ "entries": nodes, "index": 0 })
+        _pending_options = []
+        _step()
 
 ## 微机关 / 读信器完成后由主场景调用，继续时间轴。
 func resume() -> void:
-	if not waiting_interactive:
-		return
-	waiting_interactive = false
-	_step()
+        if not waiting_interactive:
+                return
+        waiting_interactive = false
+        _step()

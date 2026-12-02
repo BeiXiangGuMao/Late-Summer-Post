@@ -1,0 +1,115 @@
+{
+  "day": 6,
+  "title": "八月十三日 · 晴",
+  "date_text": "八月十三日 · 星期三",
+  "weather": "晴 · 玻璃门上多了一张告示",
+  "note": "Day6「小太阳邮戳」全量时间轴。新机关：stamp_rite（上墨-瞄准-落章三段式正式盖戳）/ polish_stamp（擦亮 1958 老铜戳）。停业告示正式落地；老局长「邮差的手，要举得比浪高」= 八月二十三日她双手举信出水的第一重伏笔。",
+  "entries": [
+    { "type": "narrate", "text": "八月十三日，星期三。夏天还剩十一天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "老周从县里回来后的第一个早晨。他把柜台擦完了，没有说话，先把那台老收音机挪到了柜台最里面。" },
+    { "type": "say", "who": "老周", "text": "小满。县里定了。八月三十一日，停办。" },
+    { "type": "say", "who": "小满", "text": "这么快？" },
+    { "type": "say", "who": "老周", "text": "纸上的事，都快。比纸更快的，是日子。" },
+    { "type": "sfx", "id": "paper" },
+    { "type": "narrate", "text": "他从抽屉里取出一张打印好的告示，边角笔直，是县里统一印的。" },
+    {
+      "type": "choice",
+      "prompt": "停业告示拿在手里。玻璃门干净得能照出人影。",
+      "options": [
+        { "text": "贴在正中央。体体面面地收尾。", "flags": { "notice_center": true }, "nodes": [
+          { "type": "narrate", "text": "我踩上凳子，把告示贴在玻璃门正中央，用手掌从中心向外抹平，一个气泡都不留。" },
+          { "type": "say", "who": "老周", "text": "……嗯。它干了三十年活，走得体面些，应该的。" }
+        ] },
+        { "text": "贴在门角。眼不见，心不烦。", "flags": { "notice_corner": true }, "nodes": [
+          { "type": "narrate", "text": "我把告示贴在玻璃门右下角，尽量小，尽量不显眼。" },
+          { "type": "say", "who": "老周", "text": "贴哪儿它都在。日子不看告示。" },
+          { "type": "narrate", "text": "他顿了顿，又补了一句：" },
+          { "type": "say", "who": "老周", "text": "不过也好。有些事，不必天天看着。" }
+        ] }
+      ]
+    },
+    { "type": "narrate", "text": "告示上写着：因乡镇邮政撤并，本所将于八月三十一日停止办理业务。" },
+    { "type": "narrate", "text": "落款日期是昨天。也就是说，从今天起，这里的日子开始倒着数了。" },
+
+    { "type": "say", "who": "老周", "text": "还有十八天。从今天起，日常盖戳，交给你。全权。" },
+    { "type": "say", "who": "小满", "text": "我？章还没练利索呢。" },
+    { "type": "say", "who": "老周", "text": "手要平，戳要正，心要稳。九个字，三代邮差就这么传下来的。" },
+    { "type": "narrate", "text": "他把印台摆到柜台左侧，又取出三封待寄的正式信函，信封右上角空着，像三扇没开的窗。" },
+    { "type": "micro", "id": "stamp_rite" },
+
+    { "type": "say", "who": "老周", "text": "记住这个手感。信没有第二次，人也一样。" },
+    { "type": "say", "who": "小满", "text": "这话听起来不像在说盖章。" },
+    { "type": "say", "who": "老周", "text": "嗯。所以更要盖好。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "transition", "kind": "reveal" },
+    { "type": "sfx", "id": "bell" },
+
+    { "type": "narrate", "text": "下午两点，门铃响。阿萤进门，先看了一眼玻璃门上的告示，看了很久。" },
+    { "type": "say", "who": "阿萤", "text": "八月三十一日。" },
+    { "type": "say", "who": "小满", "text": "……你看了半天，就念个日期？" },
+    { "type": "say", "who": "阿萤", "text": "那正好。" },
+    { "type": "say", "who": "小满", "text": "什么正好？" },
+    { "type": "say", "who": "阿萤", "text": "我的大事，赶得上门关之前。刚刚好。" },
+    { "type": "narrate", "text": "她说完就去柜台上翻我的印台，踮着脚，像翻一件她早就预订好的东西。" },
+    { "type": "say", "who": "阿萤", "text": "盖给我看嘛。今天那三封，哪一枚是你盖的？" },
+    { "type": "say", "who": "小满", "text": "全是。" },
+    { "type": "say", "who": "阿萤", "text": "骗人。这么正的戳，肯定是老周爷爷盖的——诶，真的是你盖的？" },
+    { "type": "say", "who": "阿萤", "text": "还是那句话——小太阳。以后我要是有很重要的信，一定留给你盖。" },
+
+    { "type": "narrate", "text": "老周在里间翻了很久。柜子最底层，他搬出一盒樟脑味的东西——一只铁皮盒，盒盖上都是暗色的锈。" },
+    { "type": "say", "who": "老周", "text": "五八年建局，第一任局长传下来的。一直睡在柜底。" },
+    { "type": "say", "who": "阿萤", "text": "我来擦！这种活我最擅长了。" },
+    { "type": "micro", "id": "polish_stamp" },
+
+    { "type": "narrate", "text": "锈一层层退下去。铜面上浮出四个字：夏末邮政。还有一行小字：一九五八。" },
+    { "type": "say", "who": "阿萤", "text": "一九五八……比爷爷的年纪还大。它盖过的信，收信的人可能都已经不在了。" },
+    { "type": "say", "who": "老周", "text": "字还在。就都还在。" },
+    { "type": "narrate", "text": "老周用袖口擦了擦手，声音放得很慢。" },
+    { "type": "say", "who": "老周", "text": "老局长讲过一句话，我记到今天。五八年发大水，邮件全靠人举着渡河。" },
+    { "type": "say", "who": "老周", "text": "他说——邮差的手，要举得比浪高。" },
+    { "type": "log", "id": "LOG-10", "text": "邮差的手，要举得比浪高。——老周转述老局长的话，八月十三日" },
+    { "type": "narrate", "text": "阿萤没有笑。她把老铜戳捧在手心里看了很久，然后轻轻放回铁皮盒，像放回一枚沉睡的太阳。" },
+    { "type": "say", "who": "阿萤", "text": "举得比浪高……那要是浪很高很高的呢？" },
+    { "type": "say", "who": "老周", "text": "那就举得更高。" },
+    { "type": "narrate", "text": "老周把盒子收回去，像收起一段不想多讲的岁月。" },
+    { "type": "narrate", "text": "我记住了这句话。后来的很多个夜晚，我都会一遍一遍地想起它。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚锁店。阿萤绕到玻璃门前，忽然停下，回头。" },
+    { "type": "say", "who": "阿萤", "text": "哥，你贴的告示，右上角翘了一个小角。" },
+    { "type": "say", "who": "小满", "text": "……贴纸的问题。" },
+    { "type": "say", "who": "阿萤", "text": "给我嘛。" },
+    { "type": "narrate", "text": "她踮起脚，用指腹把那个小角一点一点按回去，按得很慢，很用力，像在完成一个只有她自己知道的仪式。" },
+    { "type": "say", "who": "阿萤", "text": "好了。贴正一点，给邮局留个体面的收尾。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "夜里，台灯下。她把今天的事写进第六封信。写到「小太阳」的时候，她在旁边画了一个圈，圈上画了短短的线，像光芒。" },
+    { "type": "say", "who": "小满", "text": "画的什么。" },
+    { "type": "say", "who": "阿萤", "text": "你呀。盖戳的你。" },
+    { "type": "say", "who": "小满", "text": "……那是我？" },
+    { "type": "say", "who": "阿萤", "text": "嗯，最亮的时候的你。" },
+    { "type": "letter", "id": "letter06" },
+
+    { "type": "narrate", "text": "——八月十三日，星期三，晴。" },
+    { "type": "narrate", "text": "玻璃门上多了一张告示。邮局的日历，第一次有了自己的死期。" },
+    { "type": "narrate", "text": "而她只在日记的角落画了一个小小的太阳。" },
+    { "type": "narrate", "text": "离暴雨，还有十一天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

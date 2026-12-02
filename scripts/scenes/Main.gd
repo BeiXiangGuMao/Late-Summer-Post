@@ -19,6 +19,10 @@ const MicroWashBag := preload("res://scripts/micro/MicroWashBag.gd")
 const MicroSplashBoots := preload("res://scripts/micro/MicroSplashBoots.gd")
 const MicroCountLights := preload("res://scripts/micro/MicroCountLights.gd")
 const MicroFireflySign := preload("res://scripts/micro/MicroFireflySign.gd")
+const MicroStampRite := preload("res://scripts/micro/MicroStampRite.gd")
+const MicroPolishStamp := preload("res://scripts/micro/MicroPolishStamp.gd")
+const MicroPolishBox := preload("res://scripts/micro/MicroPolishBox.gd")
+const MicroDropLetter := preload("res://scripts/micro/MicroDropLetter.gd")
 
 const SAT_SHADER := "res://scripts/fx/fade_sat.gdshader"
 const PEEL_SHADER := "res://scripts/fx/peel.gdshader"
@@ -465,6 +469,14 @@ func _make_micro(id: String) -> Control:
                         return MicroCountLights.new()
                 "firefly_sign":
                         return MicroFireflySign.new()
+                "stamp_rite":
+                        return MicroStampRite.new()
+                "polish_stamp":
+                        return MicroPolishStamp.new()
+                "polish_box":
+                        return MicroPolishBox.new()
+                "drop_letter":
+                        return MicroDropLetter.new()
         push_warning("Main: 未知机关「%s」，已跳过" % id)
         return null
 

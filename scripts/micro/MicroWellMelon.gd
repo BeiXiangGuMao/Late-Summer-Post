@@ -28,6 +28,7 @@ const ROPE_COL := Color(0.78, 0.66, 0.48)
 var _phase := 0            # 0 下放 / 1 冰镇 / 2 收起 / 3 完成
 var _rope := 0.0           # 0..1
 var _accum := 0.0
+var _crank_ang := 0.6      # 摇柄当前角度（跟随玩家真实转动，不再按钟表自转）
 var _dragging := false
 var _last_mouse := Vector2.ZERO
 var _chill_t := 0.0
@@ -110,6 +111,7 @@ func _gui_input(event: InputEvent) -> void:
                         while d < -PI:
                                 d += TAU
                         _accum += absf(d)
+                        _crank_ang += d
                         var target := TURNS_NEEDED * TAU
                         if _phase == 0:
                                 _rope = clampf(_accum / target, 0.0, 1.0)
@@ -136,6 +138,7 @@ func _on_raised() -> void:
         AudioManager.play_sfx("chime", -6.0)
         _hint.text = "捞上来了！凉气扑了一脸。"
         _prog.text = "冰镇完成"
+        _scene.pivot_offset = _scene.size / 2.0
         var tw := create_tween()
         tw.tween_property(_scene, "scale", Vector2(1.0, 1.02), 0.1)
         tw.tween_property(_scene, "scale", Vector2(1.0, 1.0), 0.12)
@@ -189,11 +192,9 @@ class SceneDraw extends Control:
                 draw_line(Vector2(252, 158), Vector2(270, 78), game.WOOD_DARK, 5.0)
                 draw_line(Vector2(388, 158), Vector2(370, 78), game.WOOD_DARK, 5.0)
                 draw_line(Vector2(266, 92), Vector2(374, 92), game.WOOD, 8.0)
-                # 摇柄
+                # 摇柄（角度跟随玩家真实转动，不再按钟表自转）
                 draw_circle(game.CRANK_CENTER, 7.0, game.WOOD_DARK)
-                var spin := 0.0 if (phase == 1 or phase == 3) else 0.6
-                var ang := _t * spin
-                var hx := game.CRANK_CENTER + Vector2(cos(ang), sin(ang)) * 24.0
+                var hx := game.CRANK_CENTER + Vector2(cos(game._crank_ang), sin(game._crank_ang)) * 24.0
                 draw_line(game.CRANK_CENTER, hx, game.WOOD_DARK, 5.0)
                 draw_circle(hx, 6.0, game.WOOD)
 

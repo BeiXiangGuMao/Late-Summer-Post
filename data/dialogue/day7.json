@@ -1,0 +1,110 @@
+{
+  "day": 7,
+  "title": "八月十四日 · 晴",
+  "date_text": "八月十四日 · 星期四",
+  "weather": "晴 · 邮筒做了登记，日历做了记号",
+  "note": "Day7「红色的邮筒」全量时间轴。新机关：polish_box（擦邮筒掉漆斑）/ drop_letter（投信入筒听心跳）。「它还空着。等我放一封信进去，它就活了」= 大事伏笔；邮票本最后一页「第三年。快够了」= 刀点。",
+  "entries": [
+    { "type": "narrate", "text": "八月十四日，星期四。夏天还剩十天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "上午十点，县里来了个戴草帽的年轻人，腋下夹着文件夹。他绕着邮局拍了一圈照片，最后停在门口那只红色邮筒前。" },
+    { "type": "say", "who": "老周", "text": "登记的？" },
+    { "type": "say", "who": "县里干事", "text": "嗯。撤并之后资产清点。这是全镇最后一只老式邮筒了，编号要拍照存档。" },
+    { "type": "narrate", "text": "他拍了三张照片，一张正面，一张侧面，一张投信口的特写。快门声很轻，像在给一位老人拍证件照。" },
+    { "type": "say", "who": "县里干事", "text": "登记完，它就不是邮局的资产了。拆还是搬，县里统一安排。" },
+    { "type": "say", "who": "老周", "text": "它比我在这里的时间都长。" },
+    { "type": "say", "who": "县里干事", "text": "所以更要存好档。东西留下来了，就还在。" },
+    { "type": "sfx", "id": "bell" },
+    { "type": "narrate", "text": "草帽走了。门铃晃了两下。阿萤从柜台后面站起来，拎起了她提前准备好的水桶和抹布。" },
+    { "type": "say", "who": "阿萤", "text": "我去给邮筒洗澡。趁它还没被搬走。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "none" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "巷口。红邮筒立在树荫里，红色掉了三块漆，露出底下更旧的一层红。" },
+    { "type": "say", "who": "阿萤", "text": "掉漆的地方，我给它擦得亮一点，这样就看不出来了。" },
+    { "type": "say", "who": "小满", "text": "……那是磨损，不是脏。" },
+    { "type": "say", "who": "阿萤", "text": "磨损也可以擦亮的。擦久了，它就以为自己是新的。" },
+    { "type": "micro", "id": "polish_box" },
+
+    { "type": "narrate", "text": "三块掉漆斑都亮了。阿萤退后两步看了看，很满意，像给一件旧衣服打好了补丁。" },
+    { "type": "say", "who": "小满", "text": "其实还是看得出来。" },
+    { "type": "say", "who": "阿萤", "text": "看得出来也没关系。它自己知道它被擦亮了，这就够了。" },
+
+    { "type": "narrate", "text": "正说着，王阿婆攥着一封信颤巍巍走过来，信封是手写的，邮票贴得端端正正。" },
+    { "type": "say", "who": "王阿婆", "text": "小满，给我孙女寄的。她考上市里的学校啦。帮我投进去呗，我这胳膊今天抬不动这么高。" },
+    { "type": "say", "who": "小满", "text": "王阿婆，您这个词儿用的。" },
+    { "type": "say", "who": "王阿婆", "text": "跟电视学的！快投快投，我要回家烧糖水。" },
+    { "type": "micro", "id": "drop_letter" },
+
+    { "type": "narrate", "text": "信落底的声音从筒身深处传上来，闷闷的一声。阿萤「呀」地叫出来，抢在王阿婆之前把耳朵贴在了筒身上。" },
+    { "type": "say", "who": "阿萤", "text": "听到了！心跳！" },
+    { "type": "say", "who": "王阿婆", "text": "邮筒哪有心跳哟。" },
+    { "type": "say", "who": "阿萤", "text": "有的。刚才那封信落下去，它跳了一下。" },
+    { "type": "narrate", "text": "王阿婆笑呵呵地走了，说这孩子讲话跟电台里的童话节目似的。" },
+    { "type": "narrate", "text": "我蹲下来，也把耳朵贴上去。铁皮凉凉的，里面空空的，只有刚才那一声的余音。" },
+    {
+      "type": "choice",
+      "prompt": "筒身里安安静静。阿萤贴着另一侧，眼睛亮晶晶地看着我。",
+      "options": [
+        { "text": "「心跳在信里。信到了，就跳一下。」", "flags": { "heartbeat_letter": true }, "nodes": [
+          { "type": "say", "who": "阿萤", "text": "对！所以它平时安安静静的，是在等信。" },
+          { "type": "say", "who": "阿萤", "text": "那它这辈子能跳多少下呢？" },
+          { "type": "say", "who": "小满", "text": "投多少封，跳多少下。" },
+          { "type": "say", "who": "阿萤", "text": "那我要让它多跳几下。很多很多下。" }
+        ] },
+        { "text": "「心跳在巷子里。它看过三十年的人来人往。」", "flags": { "heartbeat_alley": true }, "nodes": [
+          { "type": "say", "who": "阿萤", "text": "……也对。它记得的东西比我们多。" },
+          { "type": "say", "who": "阿萤", "text": "那等它被搬走的时候，这些它记得的事，会跟它一起去吗？" },
+          { "type": "say", "who": "小满", "text": "会的吧。" },
+          { "type": "say", "who": "阿萤", "text": "嗯。那它走到哪儿都不算孤单。" }
+        ] }
+      ]
+    },
+    { "type": "say", "who": "阿萤", "text": "哥，你知道吗。邮筒是邮局的心脏。信放进去，就还在路上；只要还在路上，就没有真的丢。" },
+    { "type": "log", "id": "LOG-11", "text": "邮筒是邮局的心脏。信放进去，就还在路上；只要还在路上，就没有真的丢。——阿萤，八月十四日" },
+    { "type": "say", "who": "小满", "text": "这句好。老周叔的「纸比记性可靠」，你的「还在路上」。你们俩快凑一套邮票语录了。" },
+    { "type": "say", "who": "阿萤", "text": "嘿嘿。对了——它现在还空着。" },
+    { "type": "say", "who": "小满", "text": "王阿婆的信不是刚投了吗。" },
+    { "type": "say", "who": "阿萤", "text": "不一样。我是说——等我哪天，放一封我自己的信进去，它才算真的活了。" },
+    { "type": "say", "who": "小满", "text": "你要寄信给谁？" },
+    { "type": "say", "who": "阿萤", "text": "说了是秘密啦！" },
+    { "type": "narrate", "text": "她拍拍邮筒，像拍一匹老马的脖子。然后一蹦一跳地去追邮车扬起的尘土了。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚盘点。她把邮票本落在了柜台上，人跑去巷口追邮车了。" },
+    { "type": "narrate", "text": "我合上最后一页想给她夹好——最后一页的角落，有一行新写的铅笔字，写得很轻，很用力：" },
+    { "type": "narrate", "text": "「第三年。快够了。」" },
+    { "type": "narrate", "text": "快够什么了？那时候的我，不知道。" },
+    { "type": "narrate", "text": "我把本子原样放回去。有些字，看到了也装作没看到，是我这辈子学会的最坏的本事。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "夜里，她趴在桌上写第七封信。台灯把她的影子钉在墙上，影子手里也拿着一支笔。" },
+    { "type": "say", "who": "小满", "text": "今天写什么？" },
+    { "type": "say", "who": "阿萤", "text": "写邮筒。保密。" },
+    { "type": "say", "who": "小满", "text": "你一天到晚全是保密。" },
+    { "type": "say", "who": "阿萤", "text": "这样才好呀。等秘密都打开了，就是一件一件的大事办成了。" },
+    { "type": "letter", "id": "letter07" },
+
+    { "type": "narrate", "text": "——八月十四日，星期四，晴。" },
+    { "type": "narrate", "text": "邮筒做了登记，日历做了记号。" },
+    { "type": "narrate", "text": "有些东西在倒计时，有些东西在攒够。" },
+    { "type": "narrate", "text": "离暴雨，还有十天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

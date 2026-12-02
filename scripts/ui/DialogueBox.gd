@@ -18,6 +18,8 @@ const NAME_COLORS := {
         "阿萤": Color("ff8c42"),
         "小满": Color("f7b267"),
         "老周": Color("8ba7ab"),
+        "王阿婆": Color("c9a063"),
+        "县里干事": Color("9aa5a8"),
 }
 
 const PANEL_BG := Color(1.0, 0.957, 0.878, 0.96)        # 奶油 #FFF4E0
