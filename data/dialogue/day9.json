@@ -1,0 +1,65 @@
+{
+  "day": 9,
+  "title": "八月十六日 · 晴",
+  "date_text": "八月十六日 · 星期六",
+  "weather": "晴 · 蝉声比昨天低了半度",
+  "note": "Day9「蝉声变小的日子」全量时间轴。新机关：listen_cicada（按住闭上眼睛听——蝉声在听够的那一刻忽然停住，三秒钟的安静）。LOG-13「蝉会最先知道，它们是在数日子」= LOG 线的收束一枚（13/13）；雨靴鞋尖朝外回收 Day4 伏笔；傍晚收音机首次给出台风登陆窗口（8/23 前后 · 十级）。",
+  "entries": [
+    { "type": "narrate", "text": "八月十六日，星期六。夏天还剩八天。" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "bg", "id": "bg_road" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "昨夜那场雨说停就停。午后，日头把柏油路晒得发白，蝉声轰轰烈烈，像要把昨天欠的都补回来。" },
+    { "type": "narrate", "text": "我和阿萤送完最后一趟信，在稻田边的树荫里歇脚。她数着邮包里剩下的报纸，我数着蝉。" },
+    { "type": "sfx", "id": "cicada" },
+    { "type": "narrate", "text": "蝉声正盛。整个村子泡在这声音里，连风都是热的。" },
+    { "type": "micro", "id": "listen_cicada" },
+
+    { "type": "narrate", "text": "整个村子安静得像被按下了暂停。三秒钟。只有风从稻田上滚过去。" },
+    { "type": "sfx", "id": "cicada_low" },
+    { "type": "narrate", "text": "然后蝉声重新响起，比刚才低了半度，像同一个人换了一口气继续说。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥，你听到了吗？刚才蝉停了。" },
+    { "type": "say", "who": "小满", "text": "叫累了呗。" },
+    { "type": "say", "who": "阿萤", "text": "不是。夏天结束的时候，蝉会最先知道。它们不是叫得没力气了，是在数日子。" },
+    { "type": "log", "id": "LOG-13", "text": "夏天结束的时候，蝉会最先知道。它们不是叫得没力气了，是在数日子。——阿萤，八月十六日" },
+    { "type": "say", "who": "小满", "text": "数到多少了？" },
+    { "type": "say", "who": "阿萤", "text": "数到还有十几天吧。和我的数一样。" },
+    { "type": "narrate", "text": "她说得那么笃定，我竟没敢问她数的是什么。蝉数日子，她数信。我们都数着同一片夏天的倒计时。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "tint", "id": "dusk" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "傍晚回邮局。堂屋的老收音机沙沙响了半天，忽然吐出一段短促的播音。" },
+    { "type": "sfx", "id": "radio" },
+    { "type": "narrate", "text": "「……九号台风已转向北上，预计二十三日前后来临，风力或达十级。请沿海地区提前做好防风准备……」" },
+    { "type": "narrate", "text": "婆婆听完，没说话，起身把每一扇窗栓都检查了一遍，嘴里念着：「八月的台风，躲不过一半。」" },
+    { "type": "narrate", "text": "我下意识去看阿萤。她蹲在门槛上，正把她的黄雨靴擦得亮晶晶的。" },
+    { "type": "say", "who": "阿萤", "text": "台风天也要穿雨靴。台风天水洼最多，开花开得最大。" },
+    { "type": "say", "who": "小满", "text": "台风天不许出门。" },
+    { "type": "say", "who": "阿萤", "text": "知道了知道了——除非有很重要的事。" },
+    { "type": "say", "who": "小满", "text": "什么事都不许。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥好凶。" },
+    { "type": "narrate", "text": "她笑着把雨靴收进屋檐下最干燥的角落，鞋尖朝外，摆放整齐——像一双随时准备出发的鞋。" },
+    { "type": "narrate", "text": "我没再说「不许」。她把「准备」两个字，擦得比鞋还亮。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "夜里我做了一个梦。梦里是涨水的河，有什么东西在水面上一闪一闪，像萤火虫，又像邮戳。" },
+    { "type": "narrate", "text": "醒来的时候，窗外蝉鸣正盛。日历停在八月十六日。" },
+    { "type": "narrate", "text": "我在黑暗里听了一会儿。蝉声低低的，一声，一声，真的像在数数。" },
+    { "type": "letter", "id": "letter09" },
+
+    { "type": "narrate", "text": "——八月十六日，星期六，晴。" },
+    { "type": "narrate", "text": "蝉声低了一度。有些倒计时，是蝉先念出来的。" },
+    { "type": "narrate", "text": "离暴雨，还有八天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

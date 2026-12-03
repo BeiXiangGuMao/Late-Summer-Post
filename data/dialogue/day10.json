@@ -1,0 +1,81 @@
+{
+  "day": 10,
+  "title": "八月十七日 · 晴转多云",
+  "date_text": "八月十七日 · 星期日",
+  "weather": "晴 · 世界淡了 8%，雨靴没淡",
+  "note": "Day10 干预之日全量时间轴（自本日起每日褪色 8%，GameState.saturation_for_day 自动接管，BGM 切《萤》态 B「倒计时」）。新机关：open_box（拉开床板 → 掀开饼干盒 → 十四封信与「海上 000-0000」显影）。第一次干预选择：偷寄十四封信（intervention 登记 + 旗标 iv_send_early）/ 什么都不动。两个分支共用夜里的强台风播报与「蝉声矮了一截」——褪色的第一天。",
+  "entries": [
+    { "type": "narrate", "text": "八月十七日，星期日。夏天还剩七天。" },
+    { "type": "bgm", "id": "bgm_ying_b" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "早晨，阿萤去河边帮婆婆晾床单了。屋里只剩下我，和她床板底下那只饼干盒。" },
+    { "type": "narrate", "text": "我知道不该看。可前几天婆婆核对邮戳登记册的时候，念过一句——" },
+    { "type": "narrate", "text": "「九号台风，预计二十三日夜里过境。」" },
+    { "type": "narrate", "text": "二十三号。她邮票本上写「第三年，快够了」。她每天夜里写一封信。" },
+    { "type": "narrate", "text": "这些东西拼在一起，让我在床板前蹲了很久。" },
+    { "type": "micro", "id": "open_box" },
+
+    { "type": "narrate", "text": "饼干盒就在那里。铁皮盖上，萤火虫的漆画缺了一角。" },
+    { "type": "narrate", "text": "里面：一叠信，封了口，没贴邮票；一本邮票本。" },
+    { "type": "narrate", "text": "最上面那封的收件人写着：十年后的爸爸妈妈。地址：海上。邮编：000-0000。" },
+    { "type": "say", "who": "小满", "text": "（海上……000-0000……）" },
+    { "type": "narrate", "text": "我数了数。十四封信。" },
+    { "type": "narrate", "text": "十四封。她打算在台风来的那天寄。" },
+    {
+      "type": "choice",
+      "prompt": "十四封信就在手里。邮局今天开门。你有机会——",
+      "options": [
+        { "text": "偷偷替她寄出去。先寄的，就不会被台风追上。", "flags": { "iv_send_early": true }, "nodes": [
+          { "type": "intervention", "day": 10, "action": "趁阿萤不在，偷偷替她寄出十四封信", "result": "查无寄件，被温婆婆按规矩退回；兄妹第一次争吵" },
+          { "type": "transition", "kind": "cover" },
+          { "type": "bg", "id": "bg_office" },
+          { "type": "tint", "id": "none" },
+          { "type": "transition", "kind": "reveal" },
+          { "type": "narrate", "text": "我把十四封信装进帆布邮包，赶在上午的邮车来之前，跑到了邮局。" },
+          { "type": "narrate", "text": "温婆婆接过信，一封一封地翻。翻得很慢。翻到第三封的时候，她停了下来。" },
+          { "type": "say", "who": "温婆婆", "text": "小满，这些信，没写寄件人。" },
+          { "type": "say", "who": "温婆婆", "text": "按规矩，查无寄件的信，要退回原处。" },
+          { "type": "narrate", "text": "她把十四封信码齐，用一根橡皮筋捆好，塞回我手里。" },
+          { "type": "say", "who": "温婆婆", "text": "还有——信的事，要让写信的人自己来。你去问她吧。" },
+          { "type": "narrate", "text": "我抱着那捆信走回家，每一步都像踩在别人的秘密上。" },
+          { "type": "transition", "kind": "cover" },
+          { "type": "bg", "id": "bg_room" },
+          { "type": "tint", "id": "none" },
+          { "type": "transition", "kind": "reveal" },
+          { "type": "narrate", "text": "我把那捆信放在桌上，放在她一进门就能看见的地方。像归还，又像自首。" },
+          { "type": "narrate", "text": "傍晚，阿萤回到家，一眼看见了桌上那捆信。" },
+          { "type": "say", "who": "阿萤", "text": "……哥哥，你动了我的盒子。" },
+          { "type": "say", "who": "小满", "text": "我怕你——" },
+          { "type": "say", "who": "阿萤", "text": "你没经过我同意！" },
+          { "type": "narrate", "text": "那是我们第一次吵架。她抢回信，抱着盒子进了房间，门关得很轻。" },
+          { "type": "narrate", "text": "太轻了。轻得像她决定再也不吵第二个回合。" },
+          { "type": "narrate", "text": "夜里，她的台灯亮到很晚。天亮之前，那捆信会变成十五封——这件事，要到第二天才会有人知道。" }
+        ] },
+        { "text": "什么都别动。放回去，当作什么都没看见。", "flags": { "iv_left_alone": true }, "nodes": [
+          { "type": "narrate", "text": "我把饼干盒推回床板底下，推得很轻，很正。" },
+          { "type": "narrate", "text": "然后我在她的书桌前坐了很久，把「台风」「二十三号」「十四封信」这三个词在心里排来排去。" },
+          { "type": "say", "who": "小满", "text": "（……也许，根本不是我想的那样。她只是想寄给谁……寄给谁呢？）" },
+          { "type": "narrate", "text": "我没有想明白。想不明白的事，我选择相信妹妹。" },
+          { "type": "narrate", "text": "傍晚她回来，鞋上沾着草屑，看见我坐在她书桌前，歪了歪头。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥，你坐我的位置，作业会写错的哦。" },
+          { "type": "say", "who": "小满", "text": "……嗯。" }
+        ] }
+      ]
+    },
+    { "type": "sfx", "id": "radio" },
+    { "type": "narrate", "text": "过了很久，房门轻轻开了。夜里，收音机说：九号台风已加强为强台风级。" },
+    { "type": "narrate", "text": "阿萤听完，关掉收音机，去擦她的雨靴。黄色的，亮晶晶的。" },
+    { "type": "narrate", "text": "今天开始，窗外的蝉声矮了一截。颜色，也好像淡了一点。" },
+    { "type": "narrate", "text": "我看了看窗外，又看了看自己的手。好像有什么被调低了，却查不出是哪里。" },
+    { "type": "letter", "id": "letter10" },
+
+    { "type": "narrate", "text": "——八月十七日，星期日，晴。" },
+    { "type": "narrate", "text": "世界的颜色淡了第一层。雨靴还是亮的。" },
+    { "type": "narrate", "text": "离暴雨，还有七天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

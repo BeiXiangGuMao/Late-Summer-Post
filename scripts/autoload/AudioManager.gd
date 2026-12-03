@@ -3,14 +3,16 @@ extends Node
 ## BGM 单通道 + finished 自动重播（占位 wav 循环）；SFX 6 通道池。
 ##
 ## BGM《萤》四态变奏规划（正式版）：
-##   态 A「日常」  —— 本文件 bgm_ying_a，木吉他 + 钢琴小样（当前为合成占位）
-##   态 B「倒计时」—— Day10-12 降速 + 抽离低频（TODO 正式版）
+##   态 A「日常」  —— bgm_ying_a，木吉他 + 钢琴小样（当前为合成占位）
+##   态 B「倒计时」—— bgm_ying_b，Day10-12：同旋律降速 66→54bpm + 琶音下移八度 +
+##                   抽离低频持续音（v0.6 已入库）
 ##   态 C「雨」    —— 8 月 23 日，只剩钢琴单音（TODO 正式版）
 ##   态 D「寄出」  —— 终章变奏（TODO 正式版）
 
 const BGM := {
         "bgm_title": "res://assets/audio/bgm/bgm_title.wav",
         "bgm_ying_a": "res://assets/audio/bgm/bgm_ying_a.wav",
+        "bgm_ying_b": "res://assets/audio/bgm/bgm_ying_b.wav",
         "amb_rain": "res://assets/audio/bgm/amb_rain.wav",
 }
 
@@ -23,6 +25,9 @@ const SFX := {
         "plop": "res://assets/audio/sfx/sfx_plop.wav",
         "radio": "res://assets/audio/sfx/sfx_radio.wav",
         "splash": "res://assets/audio/sfx/sfx_splash.wav",
+        "cicada": "res://assets/audio/sfx/sfx_cicada.wav",
+        "cicada_low": "res://assets/audio/sfx/sfx_cicada_low.wav",
+        "tin": "res://assets/audio/sfx/sfx_tin.wav",
 }
 
 var _bgm_player: AudioStreamPlayer
