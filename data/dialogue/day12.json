@@ -1,0 +1,63 @@
+{
+  "day": 12,
+  "title": "八月十九日 · 雨",
+  "date_text": "八月十九日 · 星期二",
+  "weather": "雨 · 世界淡到 24%，只有雨靴还是亮的",
+  "note": "Day12「雨靴开花」全量时间轴（褪色 24%）。新机关：boots_bloom（点水洼→阿萤跳过去→水花像花一样开出来，涟漪一圈圈，水洼里留下一朵水做的花；十一个水洼十一次开花）。第三次干预二选一：把雨靴藏起来（intervention 登记 + 旗标 iv_hide_boots）/ 不藏，铠甲不该被藏起来。LOG-15（追加收录）「雨靴亮晶晶的，踩水会开出花」。回收 Day9「鞋尖朝外」伏笔并埋下 Day16 台风日「我有雨靴」的最后一处铺垫。letter12。",
+  "entries": [
+    { "type": "narrate", "text": "八月十九日，星期二。夏天还剩五天。" },
+    { "type": "bgm", "id": "bgm_ying_b" },
+    { "type": "bg", "id": "bg_road" },
+    { "type": "particles", "id": "rain" },
+    { "type": "tint", "id": "rain" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "雨下了一整天。不大，但是密。村里的老路开始积水，稻田的绿淡得像掺了水。" },
+    { "type": "narrate", "text": "下午，阿萤穿着黄雨靴从学校老路回来。灰蒙蒙的雨里，那两点黄亮得不像话。" },
+    { "type": "micro", "id": "boots_bloom" },
+    { "type": "narrate", "text": "十一个水洼，十一次开花。她的裤脚全湿了，笑得像刚打完一场胜仗。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥！十一个！开了十一次花！" },
+    { "type": "log", "id": "LOG-15", "text": "雨靴亮晶晶的，踩水会开出花。——阿萤，八月十九日" },
+    { "type": "narrate", "text": "我抱着胳膊站在门口，摆出一张生气脸：这么大的雨，还乱跑。" },
+    { "type": "say", "who": "阿萤", "text": "最后一个小水洼是给你留的！就在门口，给你留着呢，你都没踩！" },
+    { "type": "say", "who": "小满", "text": "……下次一定。" },
+    { "type": "say", "who": "阿萤", "text": "雨靴亮晶晶的，踩水会开出花。水再大，也追不上我。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "tint", "id": "evening" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "晚上，雨还没有停。她的雨靴摆在屋檐下，鞋尖朝外。黄色在灰雨里亮得像两枚小小的太阳。" },
+    { "type": "narrate", "text": "我盯着那双雨靴，忽然想起一件事——河边的近道。那条只有我们两个知道的近道。" },
+    { "type": "narrate", "text": "如果哪天她必须出门，而没有雨靴，她会怎么办？" },
+    { "type": "narrate", "text": "答案让我出了一身冷汗：没有雨靴，她也许根本不会出门。可是反过来——藏了靴子，拦得住脚，拦得住心吗？" },
+    {
+      "type": "choice",
+      "prompt": "屋檐下，那双黄色雨靴正对着夜雨发亮。",
+      "options": [
+        { "text": "把雨靴藏起来。藏到她找不到的地方。", "flags": { "iv_hide_boots": true }, "nodes": [
+          { "type": "intervention", "day": 12, "action": "趁阿萤洗澡，把雨靴藏进床底最深处", "result": "当夜她轻轻推门查看屋檐下；雨靴被挪上了命运的传送带" },
+          { "type": "narrate", "text": "趁她洗澡，我把雨靴塞进了我床底最深处，上面压了两床冬天的被子。" },
+          { "type": "narrate", "text": "做完这一切，我在黑暗里对自己说：这样，台风天她就出不了门了。" },
+          { "type": "narrate", "text": "——很多天以后我才知道，那天夜里，我把一件东西从她脚上，挪到了命运的传送带上。" }
+        ] },
+        { "text": "不藏。雨靴是她的铠甲，铠甲不该被藏起来。", "flags": {}, "nodes": [
+          { "type": "narrate", "text": "我最终没有碰那双雨靴。" },
+          { "type": "narrate", "text": "铠甲不该被藏起来。她要走的路，我们拦不住；拦得住脚，拦不住心。" },
+          { "type": "narrate", "text": "那晚我睡得很浅。梦里全是水声。" }
+        ] }
+      ]
+    },
+
+    { "type": "narrate", "text": "深夜，雨点敲着窗。我在半梦半醒之间，听见她轻轻推开门，看了一眼屋檐下，然后回去了。" },
+    { "type": "narrate", "text": "不知道为什么，那一眼让我整夜没睡好。" },
+    { "type": "letter", "id": "letter12" },
+
+    { "type": "narrate", "text": "——八月十九日，星期二，雨。" },
+    { "type": "narrate", "text": "世界的颜色又淡了一层。只有那双雨靴，黄得越来越扎眼。" },
+    { "type": "narrate", "text": "离暴雨，还有四天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

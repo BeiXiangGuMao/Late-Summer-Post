@@ -2,6 +2,12 @@ extends Control
 ## 主游戏场景 v0.2：背景层（交叉淡化 + 缓推镜头）→ 粒子层 → 剥落转场
 ## → 立绘层（滑入 + 呼吸）→ 机关层 → 对话层 → 质感层（颗粒暗角）→ 覆盖层 → 特效层
 ## 由 DialogueManager 信号驱动；撕日历存档、终幕卡片、暂停菜单在此装配。
+##
+## v0.7 修复：_make_bg_rect 创建的 ShaderMaterial 之前只存在局部变量里，
+## _bg_mat_top / _bg_mat_bottom 一直是 null → _ready 里 _apply_saturation()
+## 报「Cannot call method 'set_shader_parameter' on a null value」并中断，
+## _begin_day() 永远不执行 → 黑屏 + 鼠标点击无响应。现已把材质回填给成员变量，
+## 并在所有 shader 参数入口加了空值保护。
 
 const DialogueBoxScript := preload("res://scripts/ui/DialogueBox.gd")
 const LetterReaderScript := preload("res://scripts/ui/LetterReader.gd")
@@ -26,6 +32,8 @@ const MicroDropLetter := preload("res://scripts/micro/MicroDropLetter.gd")
 const MicroInkBloom := preload("res://scripts/micro/MicroInkBloom.gd")
 const MicroListenCicada := preload("res://scripts/micro/MicroListenCicada.gd")
 const MicroOpenBox := preload("res://scripts/micro/MicroOpenBox.gd")
+const MicroTearCalendar := preload("res://scripts/micro/MicroTearCalendar.gd")
+const MicroBootsBloom := preload("res://scripts/micro/MicroBootsBloom.gd")
 
 const SAT_SHADER := "res://scripts/fx/fade_sat.gdshader"
 const PEEL_SHADER := "res://scripts/fx/peel.gdshader"
@@ -101,6 +109,10 @@ func _build_layers() -> void:
         var sat: Shader = load(SAT_SHADER)
         _bg_bottom = _make_bg_rect(sat)
         _bg_top = _make_bg_rect(sat)
+        # v0.7 关键修复：材质必须回填给成员变量，否则后续所有
+        # set_shader_parameter 调用都会落在 null 上（黑屏根因）。
+        _bg_mat_bottom = _bg_bottom.material
+        _bg_mat_top = _bg_top.material
 
         # Ken Burns 缓推镜头：极慢的呼吸式放大缩小（11s 单程）
         var kb := create_tween().set_loops()
@@ -373,12 +385,15 @@ func _on_request_bg(id: String) -> void:
         tw.tween_method(_set_top_reveal, 0.0, 1.0, 0.9)
 
 func _set_top_reveal(v: float) -> void:
-        _bg_mat_top.set_shader_parameter("reveal", v)
+        if _bg_mat_top != null:
+                _bg_mat_top.set_shader_parameter("reveal", v)
 
 func _on_request_tint(id: String) -> void:
         var col: Color = TINTS.get(id, Color(1, 1, 1))
-        _bg_mat_top.set_shader_parameter("tint", col)
-        _bg_mat_bottom.set_shader_parameter("tint", col)
+        if _bg_mat_top != null:
+                _bg_mat_top.set_shader_parameter("tint", col)
+        if _bg_mat_bottom != null:
+                _bg_mat_bottom.set_shader_parameter("tint", col)
 
 func _on_request_particles(id: String) -> void:
         _pt_dust.emitting = id == "dust"
@@ -486,6 +501,10 @@ func _make_micro(id: String) -> Control:
                         return MicroListenCicada.new()
                 "open_box":
                         return MicroOpenBox.new()
+                "tear_calendar":
+                        return MicroTearCalendar.new()
+                "boots_bloom":
+                        return MicroBootsBloom.new()
         push_warning("Main: 未知机关「%s」，已跳过" % id)
         return null
 
@@ -525,8 +544,10 @@ func _begin_day() -> void:
         _apply_saturation()
         _on_request_particles("none")
         # 跨日状态清零：上一日的时段染色（evening / dusk）不许带进新的一天
-        _bg_mat_top.set_shader_parameter("tint", Color(1, 1, 1))
-        _bg_mat_bottom.set_shader_parameter("tint", Color(1, 1, 1))
+        if _bg_mat_top != null:
+                _bg_mat_top.set_shader_parameter("tint", Color(1, 1, 1))
+        if _bg_mat_bottom != null:
+                _bg_mat_bottom.set_shader_parameter("tint", Color(1, 1, 1))
         # 开场：先覆盖，再剥开
         _peel_mat.set_shader_parameter("progress", 0.0)
         var tw := create_tween()
@@ -540,8 +561,12 @@ func _start_dialogue() -> void:
                 get_tree().change_scene_to_file("res://scenes/Title.tscn")
 
 func _apply_saturation() -> void:
-        _bg_mat_top.set_shader_parameter("saturation", GameState.saturation)
-        _bg_mat_bottom.set_shader_parameter("saturation", GameState.saturation)
+        # 空值保护：shader 加载失败时也不许在这里中断 _ready（否则 _begin_day
+        # 不会执行，游戏变成黑屏且点不动）。
+        if _bg_mat_top != null:
+                _bg_mat_top.set_shader_parameter("saturation", GameState.saturation)
+        if _bg_mat_bottom != null:
+                _bg_mat_bottom.set_shader_parameter("saturation", GameState.saturation)
 
 func _on_timeline_finished() -> void:
         _on_day_ended()

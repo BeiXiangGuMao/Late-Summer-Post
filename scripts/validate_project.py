@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""夏末邮局 · 工程自检脚本（v0.6）
+"""夏末邮局 · 工程自检脚本（v0.7）
 用法：python3 scripts/validate_project.py
 校验：JSON 解析 / 时间轴条目类型 / 机关·背景·信件·BGM·SFX·粒子·染色引用 /
      对话日志 LOG 连续性 / 每日结尾结构（end 收尾）/ GDScript 雷区扫描。
@@ -19,7 +19,7 @@ VALID_TYPES = {'narrate', 'say', 'bg', 'tint', 'bgm', 'sfx', 'particles', 'trans
 MICROS = {'umbrella', 'feed_cat', 'sort_letters', 'well_melon', 'cut_melon', 'stamp_album',
           'cancel_stamp', 'wash_bag', 'splash_boots', 'count_lights', 'firefly_sign',
           'stamp_rite', 'polish_stamp', 'polish_box', 'drop_letter', 'ink_bloom',
-          'listen_cicada', 'open_box'}
+          'listen_cicada', 'open_box', 'tear_calendar', 'boots_bloom'}
 BGS = {'bg_room', 'bg_alley', 'bg_office', 'bg_title', 'bg_road', 'bg_well', 'bg_river', 'bg_hill'}
 TINTS = {'none', 'dusk', 'evening', 'rain'}
 PARTICLES = {'none', 'dust', 'fireflies', 'rain'}

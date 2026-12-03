@@ -1,0 +1,67 @@
+{
+  "day": 11,
+  "title": "八月十八日 · 多云",
+  "date_text": "八月十八日 · 星期一",
+  "weather": "多云 · 世界又淡了 8%，雨靴没淡",
+  "note": "Day11「撕掉的日历」全量时间轴（褪色 16%，GameState.saturation_for_day 自动接管）。新机关：tear_calendar（按住页角向下撕——纸页绷紧、刺啦一声、旋转飘落；撕两页，十七、十八落下，日历停在八月十九日）。第二次干预二选一：把日历撕多两页（intervention 登记 + 旗标 iv_tear_calendar）/ 不撕，让她自己数日子。两个分支共用傍晚的「信排成一列小火车」与 LOG-14（追加收录，主线 LOG-01~13 已在 Day9 收满）。回收 Day10 夜里「那捆信会变厚」的伏笔（不点破数量）。letter11。",
+  "entries": [
+    { "type": "narrate", "text": "八月十八日，星期一。夏天还剩六天。" },
+    { "type": "bgm", "id": "bgm_ying_b" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "particles", "id": "dust" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "昨天夜里，她屋里的台灯亮到很晚。今天一早，她又把那捆信抱回了房间，像抱着什么怕淋雨的东西。" },
+    { "type": "narrate", "text": "清晨，阿萤去河边帮温婆婆补邮包了。屋里只剩我一个人。墙上的日历，停在昨天。" },
+    { "type": "narrate", "text": "我站在日历前面。纸页边缘翘着，撕起来几乎没有声音。" },
+    { "type": "narrate", "text": "一个很蠢、很轻、几乎不算办法的念头浮了上来：撕过一天，她今天就不知道是几号。" },
+    { "type": "narrate", "text": "纸比记性可靠——这是她最相信的话。可如果我动了纸，她的「可靠」，会不会替我说谎？" },
+    { "type": "narrate", "text": "我的手伸到一半，停住了。" },
+    {
+      "type": "choice",
+      "prompt": "日历就在手边。撕过一天，她今天就不知道是几号。",
+      "options": [
+        { "text": "把日历撕多两页。", "flags": { "iv_tear_calendar": true }, "nodes": [
+          { "type": "intervention", "day": 11, "action": "趁阿萤去河边补邮包，把日历撕多两页", "result": "她数手指对告示，当场发现日历不对；当夜把闹钟拨早一小时" },
+          { "type": "narrate", "text": "我捏住页角。纸很薄，比想象里还要薄。" },
+          { "type": "micro", "id": "tear_calendar" },
+          { "type": "narrate", "text": "两页。撕口整齐，落在地上像两只白蝴蝶。日历停在八月十九日。" },
+          { "type": "narrate", "text": "做完以后，我在门口坐了半个小时，心虚得像揣了一窝兔子。" },
+          { "type": "narrate", "text": "中午，阿萤回来了。她进门没换鞋，径直走向日历，站住了。" },
+          { "type": "narrate", "text": "她盯着「十九」那个数字看了很久。然后她转过身，去翻柜子上那张停业告示的复印页。" },
+          { "type": "narrate", "text": "她的手指点着告示上「八月三十一日」那一行，一根一根数手指，嘴里无声地念着什么。" },
+          { "type": "narrate", "text": "数完，她又看了一眼桌上那捆连夜变厚的信。屋子里安静得能听见云走过去的声音。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥。" },
+          { "type": "say", "who": "小满", "text": "……嗯？" },
+          { "type": "say", "who": "阿萤", "text": "日历被撕多了两张。" },
+          { "type": "say", "who": "小满", "text": "可能是风吹的。" },
+          { "type": "say", "who": "阿萤", "text": "风才不会只撕日历，不撕别的呢。" },
+          { "type": "narrate", "text": "她没有再问下去。只是那天夜里，我听见她的闹钟「咔哒咔哒」——她把指针拨早了一个小时。" },
+          { "type": "narrate", "text": "纸比记性可靠。她比谁都相信这句话。所以，她只信纸。" }
+        ] },
+        { "text": "不撕。让她自己数日子。", "flags": {}, "nodes": [
+          { "type": "narrate", "text": "我把手从日历上收了回来。" },
+          { "type": "narrate", "text": "数日子这种事，她从来没有输给过日历。蝉替她数，邮票替她数，我数不过她。" },
+          { "type": "narrate", "text": "中午，阿萤回来了，趴在桌上写她的信。写到一半，她抬起头。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥，你说海上到底有多远？" },
+          { "type": "say", "who": "小满", "text": "很远。" },
+          { "type": "say", "who": "阿萤", "text": "没关系呀。邮票攒够了，再远都能到。" },
+          { "type": "narrate", "text": "她低头继续写。笔尖划过纸面的声音，像很小的船在划很宽的水。" }
+        ] }
+      ]
+    },
+
+    { "type": "narrate", "text": "傍晚，她把那捆信在桌上排成一列，像一列小小的火车。她挨个按了一遍封口——很用力，按了两次。" },
+    { "type": "say", "who": "阿萤", "text": "还有五天，就都齐了。" },
+    { "type": "say", "who": "阿萤", "text": "我把明天都写进信里了，所以明天肯定不会弄丢。" },
+    { "type": "log", "id": "LOG-14", "text": "我把明天都写进信里了，所以明天肯定不会弄丢。——阿萤，八月十八日" },
+    { "type": "narrate", "text": "我没听懂这句话。我只记住了她按封口的样子——像在给每一个明天，亲手盖章。" },
+    { "type": "letter", "id": "letter11" },
+
+    { "type": "narrate", "text": "——八月十八日，星期一，多云。" },
+    { "type": "narrate", "text": "纸比记性可靠。可我第一次希望，纸偶尔也输给记性。" },
+    { "type": "narrate", "text": "离暴雨，还有五天。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

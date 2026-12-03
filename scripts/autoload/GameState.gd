@@ -9,7 +9,7 @@ extends Node
 ##   阿萤的发绳 #FF8C42 / 雨靴 #FFD23F
 
 const GAME_TITLE := "夏末邮局"
-const VERSION := "v0.6 预览内测版 · Day1-10"
+const VERSION := "v0.7 预览内测版 · Day1-12"
 const SAVE_PATH := "user://save.json"
 const META_PATH := "user://meta.json"
 const FEEDBACK_PATH := "user://feedback.json"
@@ -17,7 +17,7 @@ const FEEDBACK_PATH := "user://feedback.json"
 const SAT_MIN := 0.68          # 褪色下限（Day13 青灰基调 #9BA8AB，与美术圣经一致）
 const FADE_START_DAY := 10     # 从第几天开始褪色
 const FADE_PER_DAY := 0.08     # 每日褪色量
-const LOG_TOTAL := 13          # LOG-01 ~ LOG-13
+const LOG_TOTAL := 15          # LOG-01 ~ LOG-13 主线 + LOG-14/15（倒计时追加）
 
 ## 日程表（冷开场基准：8/23 星期六 → Day1 = 八月八日 · 星期五）
 const DAY_NAMES := {
@@ -106,14 +106,23 @@ func load_game() -> bool:
         if not FileAccess.file_exists(SAVE_PATH):
                 return false
         var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+        if f == null:
+                return false
         var data = JSON.parse_string(f.get_as_text())
         if typeof(data) != TYPE_DICTIONARY:
+                # v0.7 自愈：存档损坏（半截写入 / 磁盘异常）就删掉脏文件，
+                # 避免每次重进都读到坏档卡死；标题界面会自动回退到新游戏。
+                DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+                push_warning("GameState: save.json 损坏，已删除（重新开始）")
                 return false
-        current_day = int(data.get("day", 1))
-        flags = data.get("flags", {})
-        intervention_log = data.get("intervention_log", [])
-        log_collected = data.get("log_collected", [])
-        saturation = float(data.get("saturation", 1.0))
+        current_day = clampi(int(data.get("day", 1)), 1, 16)
+        var fl = data.get("flags", {})
+        flags = fl if typeof(fl) == TYPE_DICTIONARY else {}
+        var iv = data.get("intervention_log", [])
+        intervention_log = iv if typeof(iv) == TYPE_ARRAY else []
+        var lg = data.get("log_collected", [])
+        log_collected = lg if typeof(lg) == TYPE_ARRAY else []
+        saturation = clampf(float(data.get("saturation", saturation_for_day(current_day))), SAT_MIN, 1.0)
         return true
 
 # ---------- 存档预览（标题界面显示撕到第几页） ----------
@@ -127,7 +136,7 @@ func peek_save_day() -> int:
         var data = JSON.parse_string(f.get_as_text())
         if typeof(data) != TYPE_DICTIONARY:
                 return 0
-        return int(data.get("day", 0))
+        return clampi(int(data.get("day", 0)), 0, 16)
 
 # ---------- 元数据（冷开场是否看过） ----------
 
@@ -138,9 +147,16 @@ func _load_meta() -> void:
         if not FileAccess.file_exists(META_PATH):
                 return
         var f := FileAccess.open(META_PATH, FileAccess.READ)
+        if f == null:
+                return
         var data = JSON.parse_string(f.get_as_text())
-        if typeof(data) == TYPE_DICTIONARY:
-                cold_open_seen = bool(data.get("cold_open_seen", false))
+        if typeof(data) != TYPE_DICTIONARY:
+                # v0.7 自愈：meta.json 损坏时直接删除，游戏回到「首次启动」状态，
+                # 不再需要玩家手动去 %APPDATA% 里删文件才能重进。
+                DirAccess.remove_absolute(ProjectSettings.globalize_path(META_PATH))
+                push_warning("GameState: meta.json 损坏，已删除（重播冷开场）")
+                return
+        cold_open_seen = bool(data.get("cold_open_seen", false))
 
 func mark_cold_open_seen() -> void:
         cold_open_seen = true
