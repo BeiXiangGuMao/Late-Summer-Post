@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 17：听蝉（Day 9 · 蝉声变小的日子）
 ## 「午后，蝉声忽然停了。整个村子安静得像被按下了暂停。三秒钟。」
 ## 玩法：按住屏幕闭上眼睛听——声波一圈圈从树冠荡开；听够的那一刻，
@@ -43,14 +43,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.09, 0.11, 0.42)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -62,9 +58,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住屏幕，闭上眼睛听——"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.90, 0.84, 0.72), -30)
         _prog.text = "午后 · 蝉声正盛"
+        _apply_readable(_prog)
         add_child(_prog)
 
         _scene.modulate.a = 0.0

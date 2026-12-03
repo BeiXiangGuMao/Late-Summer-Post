@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 18：打开饼干盒（Day 10 · 干预之日）
 ## 「我拉开了床板。饼干盒就在那里。里面：一叠信，封了口，没贴邮票；一本邮票本。」
 ## 玩法：按住床板向左拉开（没拉到位会弹回去）→ 按住盒盖慢慢向上掀
@@ -53,14 +53,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.06, 0.07, 0.09, 0.62)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -72,9 +68,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住床板，向左轻轻拉开——"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.90, 0.84, 0.72), -30)
         _prog.text = "床板底下，有一点点铁皮的颜色"
+        _apply_readable(_prog)
         add_child(_prog)
 
         _scene.modulate.a = 0.0

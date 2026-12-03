@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 15：投信入筒（Day 7 · 心跳）
 ## 王阿婆要给考上学校的孙女寄信。把信拖到投信口，松手——
 ## 对得越正，落得越顺；「咕咚」一声，邮筒跳了一下。
@@ -37,14 +37,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.45)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -56,9 +52,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "把信拖到投信口，对准了再松手"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "王阿婆 · 给孙女的挂号信"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()
@@ -151,6 +149,7 @@ func _on_swallowed() -> void:
         tw.tween_callback(func():
                 if _perfect:
                         _hint.text = "正中。一次到位——阿萤：「听到了吗！咕咚！心跳！」"
+                        finish_sparkle(Vector2(320, 150))
                 else:
                         _hint.text = "歪着挤进去的……也响了。阿萤：「它跳了一下！它跳了一下！」"
                 _prog.text = "已投递 · 待邮车取件"

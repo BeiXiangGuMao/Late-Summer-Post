@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 19：撕日历（Day 11 · 撕掉的日历）
 ## 「墙上的日历停在昨天。纸页边缘翘着，撕起来几乎没有声音。」
 ## 玩法：按住页角向下拖，纸页绷紧 →「刺啦」一声撕下来，纸页旋转着飘落；
@@ -44,14 +44,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.05, 0.05, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -63,9 +59,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住页角，向下轻轻撕——"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.90, 0.84, 0.72), -30)
         _prog.text = "纸页边缘翘着。撕起来几乎没有声音。"
+        _apply_readable(_prog)
         add_child(_prog)
 
         _scene.modulate.a = 0.0
@@ -96,6 +94,7 @@ func _process(delta: float) -> void:
                 if _hold_t >= 0.6 and not _chimed:
                         AudioManager.play_sfx("chime", -8.0)
                         _chimed = true
+                        finish_sparkle(Vector2(320, 150))
                 if _hold_t > 2.9:
                         _phase = 3
                         var tw := create_tween()

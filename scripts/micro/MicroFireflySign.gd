@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 11：指尖签收（Day 5 · 萤火虫之夜）
 ## 「哥，帮我。手不许抖——我要签收它。」
 ## 玩法：移动鼠标，把指尖慢慢送到萤火虫旁边。动作太快它会躲开；
@@ -41,14 +41,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.03, 0.04, 0.06, 0.5)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -60,9 +56,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "把指尖慢慢送过去——动作太快，它会躲"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "慢慢来。它比你还紧张。"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()
@@ -161,6 +159,7 @@ func _do_land() -> void:
         tw2.tween_callback(func():
                 _hint.text = "签收成功。它在你指尖上盖了个章。"
                 _prog.text = "第 1 件 · 已签收"
+                finish_sparkle(Vector2(_hand_x, FINGERTIP_Y - 7.0), Color(1.0, 0.95, 0.55))
         )
 
 func _take_off() -> void:

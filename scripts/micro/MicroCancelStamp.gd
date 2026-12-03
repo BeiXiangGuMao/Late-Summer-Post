@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 07：盖邮戳（Day 3 · 学徒练习）
 ## 老周：「手要平，戳要正。」
 ## 玩法：拖动邮戳到单据的虚线圈上 → 按住不放（瞄准，戳身会轻轻发抖）
@@ -37,14 +37,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -56,9 +52,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "拖邮戳到虚线圈上，按住瞄准，松手落章"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "盖戳 0 / 3"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()

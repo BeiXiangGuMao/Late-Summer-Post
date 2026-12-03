@@ -212,7 +212,7 @@ func _build_menu() -> void:
         spin.tween_property(deco, "rotation_degrees", 352.0, 90.0).set_trans(Tween.TRANS_LINEAR)
 
         var version := Label.new()
-        version.text = "%s · Godot 4.3+ · 内测反馈写入 user://feedback.json" % GameState.VERSION
+        version.text = "%s · Godot 4.3+" % GameState.VERSION
         version.position = Vector2(10, 340)
         if reg != null:
                 version.add_theme_font_override("font", reg)

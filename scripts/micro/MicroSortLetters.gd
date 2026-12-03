@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 03：分拣信件
 ## 「蓝戳送近郊，红戳送本市，绿戳交乡邮班车。」——老周的教学日常。
 ## 玩法：把 4 封信拖进对应颜色的邮格；分错弹回并记一次失误。
@@ -31,14 +31,10 @@ var _hint: Label
 var _busy := false
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         # 邮格（三个）
         var bx := [70.0, 250.0, 430.0]
@@ -92,6 +88,7 @@ func _ready() -> void:
         _hint.add_theme_font_size_override("font_size", 14)
         _hint.add_theme_color_override("font_color", Color(1.0, 0.957, 0.878))
         _hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(_hint)
         add_child(_hint)
 
         var credit := Label.new()
@@ -106,6 +103,7 @@ func _ready() -> void:
         credit.add_theme_font_size_override("font_size", 10)
         credit.add_theme_color_override("font_color", Color(0.85, 0.75, 0.62))
         credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(credit, 3)
         add_child(credit)
 
 # ---------- 信与邮格绘制（内部类） ----------

@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 20：雨靴开花（Day 12 · 雨靴开花）
 ## 「雨下了一整天。阿萤穿着黄雨靴从学校老路回来，一路踩了十一个水洼。」
 ## 玩法：点水洼，阿萤穿着黄雨靴跳过去，「啪嗒」——水花像花一样开出来，
@@ -57,14 +57,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.05, 0.06, 0.08, 0.50)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -76,9 +72,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "点水洼——帮她把十一个水洼都踩开花"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.90, 0.84, 0.72), -30)
         _prog.text = "雨不大，但是密。老路开始积水了。"
+        _apply_readable(_prog)
         add_child(_prog)
 
         for i in 42:
@@ -173,6 +171,7 @@ func _on_land() -> void:
         _bloomed[idx] = _t   # 记录开花时刻，用于涟漪年龄
         _spawn_droplets(_hop_to)
         AudioManager.play_sfx("splash", -6.0)
+        finish_sparkle(_hop_to + Vector2(0, -8.0), Color(0.85, 0.93, 1.0))
         var n := _bloomed.size()
         _prog.text = "开花 × %d / 11" % n
         if n >= 11:

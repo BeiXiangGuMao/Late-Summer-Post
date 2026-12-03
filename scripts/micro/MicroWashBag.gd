@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 09：河沙搓邮包（Day 4 · 黄色雨靴）
 ## 「帆布上的邮戳墨，得用细沙搓才掉。」——老周
 ## 玩法：按住邮包左右来回搓动，泡沫渐起、墨渍渐淡；正面搓净后点一下翻面，
@@ -43,14 +43,10 @@ var _prog: Label
 var _foam: CPUParticles2D
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.45)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -65,9 +61,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住邮包，来回搓——让细沙吃掉墨渍"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "墨渍 100%（第 1 面）"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()

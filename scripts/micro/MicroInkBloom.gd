@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 15：晕开的字（Day 8 · 吹干信纸）
 ## 「窗缝里飘进来一滴雨，正落在信纸上。『想』字的三点水洇开了。」
 ## 玩法：雨滴落下把「想」字泡开 → 按住信纸轻轻哈气，把三处水痕吹干
@@ -51,14 +51,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.09, 0.11, 0.58)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -70,9 +66,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = ""
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.88, 0.82, 0.72), -30)
         _prog.text = "一张被雨溅到的信"
+        _apply_readable(_prog)
         add_child(_prog)
 
         # 入场：信纸轻轻浮起
@@ -116,6 +114,7 @@ func _process(delta: float) -> void:
                         _done_t = 0.0
                         AudioManager.play_sfx("chime", -6.0)
                         _hint.text = "晕开的花留下了。收信的人，看得懂。"
+                        finish_sparkle(Vector2(320, 168), Color(0.62, 0.72, 0.86))
                         _prog.text = "吹干完成"
         elif _phase == 2:
                 _step_trail(delta)

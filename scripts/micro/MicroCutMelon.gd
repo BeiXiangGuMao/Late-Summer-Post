@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 05：切西瓜（Day 2 · 井水西瓜）
 ## 「中间那块最甜。你以为我不知道。」
 ## 玩法：按住鼠标，沿着虚线从左划到右——划过一条线就切开一道口，
@@ -33,14 +33,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+	super._ready()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	var dim := ColorRect.new()
-	dim.color = Color(0.08, 0.07, 0.06, 0.55)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(dim)
 
 	_scene = SceneDraw.new()
 	_scene.game = self
@@ -52,9 +48,11 @@ func _ready() -> void:
 	var bold: FontFile = load(FONT_BOLD)
 	_hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
 	_hint.text = "按住，沿虚线从左往右划——手起刀落"
+	_apply_readable(_hint)
 	add_child(_hint)
 	_prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
 	_prog.text = "刀口 0 / 3"
+	_apply_readable(_prog)
 	add_child(_prog)
 
 func _make_label(font: FontFile, size: int, col: Color, bottom: int) -> Label:

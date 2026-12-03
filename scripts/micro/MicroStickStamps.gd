@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 21：贴邮票（Day 13 · 等我这个夏天结束 / 台风前夜）
 ## 「她坐在桌前，正在往一封信上贴邮票——一张，一张，又一张。
 ##   她把邮票本里攒了三年的邮票，全部贴了上去。」
@@ -66,14 +66,10 @@ var _prog: Label
 var _scene: SceneDraw
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.04, 0.04, 0.05, 0.5)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -85,9 +81,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -134)
         _hint.text = "把邮票一枚一枚揭下来，贴到信封上——"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.90, 0.84, 0.72), -106)
         _prog.text = "台灯的光圈里，信封安静地等着。"
+        _apply_readable(_prog)
         add_child(_prog)
 
         _init_stamps()

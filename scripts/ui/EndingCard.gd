@@ -185,7 +185,7 @@ func _ready() -> void:
         hint.size = Vector2(PANEL_SIZE.x - 32, 18)
         panel.add_child(hint)
 
-        # 收束按钮
+        # 收束按钮（v0.10：与全局同一套奶油按钮样式，不再用引擎默认灰钮）
         var btn := Button.new()
         btn.text = "合上信匣"
         if bold != null:
@@ -193,6 +193,7 @@ func _ready() -> void:
         btn.add_theme_font_size_override("font_size", 13)
         btn.position = Vector2(PANEL_SIZE.x * 0.5 - 62.0, PANEL_SIZE.y - 36.0)
         btn.size = Vector2(124, 28)
+        _style_button(btn)
         btn.pressed.connect(_on_done)
         panel.add_child(btn)
 
@@ -210,6 +211,26 @@ func _ready() -> void:
                 tw.tween_property(_lines[i], "modulate:a", 1.0, 0.3)
 
         AudioManager.play_sfx("stamp", -8.0)
+
+func _style_button(b: Button) -> void:
+        var sb := StyleBoxFlat.new()
+        sb.bg_color = CREAM
+        sb.border_color = HONEY
+        sb.set_border_width_all(2)
+        sb.set_corner_radius_all(8)
+        sb.content_margin_left = 14
+        sb.content_margin_right = 14
+        sb.content_margin_top = 5
+        sb.content_margin_bottom = 5
+        var sb_hover: StyleBoxFlat = sb.duplicate()
+        sb_hover.bg_color = Color(1.0, 0.925, 0.80)
+        b.add_theme_stylebox_override("normal", sb)
+        b.add_theme_stylebox_override("hover", sb_hover)
+        b.add_theme_stylebox_override("pressed", sb_hover)
+        b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+        b.add_theme_color_override("font_color", INK)
+        b.add_theme_color_override("font_hover_color", INK)
+        b.add_theme_color_override("font_pressed_color", INK)
 
 func _ring(center: Vector2, radius: float) -> Control:
         var ring := RingDraw.new()

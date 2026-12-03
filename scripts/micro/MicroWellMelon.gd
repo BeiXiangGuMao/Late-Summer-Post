@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 04：吊西瓜（Day 2 · 井水西瓜）
 ## 「井水冰过的西瓜，切开会『噗』地冒出一口凉气。」
 ## 玩法：按住辘轳摇柄画圈摇动 → 西瓜沉入井底（噗通）→ 冰镇片刻
@@ -38,14 +38,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -57,9 +53,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住辘轳摇柄，一圈一圈把西瓜放进井里"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "绳长 0%"
+        _apply_readable(_prog)
         add_child(_prog)
 
 func _make_label(font: FontFile, size: int, col: Color, bottom: int) -> Label:
@@ -138,6 +136,7 @@ func _on_raised() -> void:
         AudioManager.play_sfx("chime", -6.0)
         _hint.text = "捞上来了！凉气扑了一脸。"
         _prog.text = "冰镇完成"
+        finish_sparkle(Vector2(MELON_X, MELON_TOP_Y - 6.0))
         _scene.pivot_offset = _scene.size / 2.0
         var tw := create_tween()
         tw.tween_property(_scene, "scale", Vector2(1.0, 1.02), 0.1)

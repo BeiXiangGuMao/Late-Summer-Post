@@ -11,7 +11,7 @@ extends Control
 signal letter_finished
 
 const INK_BLOOM_SHADER := "res://scripts/fx/ink_bloom.gdshader"
-const PAPER_TEX := "res://assets/art/props/paper_letter.png"
+const PAPER_TEX := "res://assets/art/props/paper_clean.png"
 const FONT_SERIF := "res://assets/fonts/NotoSerifSC-Regular.ttf"
 const FONT_SANS_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
 const FONT_SANS_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"

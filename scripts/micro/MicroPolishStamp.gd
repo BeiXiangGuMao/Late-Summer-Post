@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 13：擦亮老铜戳（Day 6 · 铁皮盒里的 1958）
 ## 「五八年建局，第一任局长传下来的。」
 ## 玩法：按住铜面画圈擦拭——锈一层层退去，「夏末邮政」与「一九五八」刻字浮现。
@@ -43,14 +43,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -62,9 +58,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "按住铜面，一圈一圈擦——锈下面有字"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "锈迹 100%"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()

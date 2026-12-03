@@ -4,6 +4,11 @@ extends Control
 ## （色彩规范：阿萤 #FF8C42 / 小满 #F7B267 / 老周青灰）
 ## + 选项列表（渐次浮现）+ 点击/空格推进。
 ##
+## v0.10 可读性修复：RichTextLabel 的 default_color 在 Godot 4 里默认是
+## 近白色——角色台词一直以「白字」浮在奶油面板上，对比度严重不足。
+## 现在显式覆盖 default_color 为墨褐色；旁白改用宋体（信纸感）+ 深墨色；
+## 面板加投影，名牌加描边，整体更像压在画面上的一张信笺。
+##
 ## 输入约定：本控件不拦截鼠标（鼠标事件交给子按钮），推进输入走
 ## _unhandled_input —— 因此全屏遮罩类控件（读信器 / 机关 / 菜单）
 ## 只要 mouse_filter = STOP 且自行消费点击，就能干净地阻断推进。
@@ -23,10 +28,12 @@ const NAME_COLORS := {
         "温婆婆": Color("a8b5a0"),   # 邮局老局长 · 雨苔青
 }
 
-const PANEL_BG := Color(1.0, 0.957, 0.878, 0.96)        # 奶油 #FFF4E0
+const FONT_SERIF := "res://assets/fonts/NotoSerifSC-Regular.ttf"
+
+const PANEL_BG := Color(1.0, 0.957, 0.878, 0.97)        # 奶油 #FFF4E0
 const PANEL_BORDER := Color(0.969, 0.698, 0.404)        # 蜜糖 #F7B267
 const TEXT_COLOR := Color(0.24, 0.2, 0.16)
-const NARRATION_COLOR := "6f665a"
+const NARRATION_COLOR := "57504a"                        # 旁白深墨褐（奶油底上对比度 6:1+）
 const TYPE_SPEED := 42.0                                 # 字/秒
 
 ## 标点停顿表（秒）：句末长停，句中短停——打字机的「呼吸」
@@ -38,6 +45,7 @@ const PAUSE_CHARS := {
 
 var _font_reg: FontFile
 var _font_bold: FontFile
+var _font_serif: FontFile
 
 var _panel: PanelContainer
 var _name_label: Label
@@ -58,6 +66,7 @@ func _ready() -> void:
         mouse_filter = Control.MOUSE_FILTER_IGNORE
         _font_reg = load(FONT_REGULAR)
         _font_bold = load(FONT_BOLD)
+        _font_serif = load(FONT_SERIF)
         _build_panel()
         _build_choices()
         visible = false
@@ -75,6 +84,9 @@ func _build_panel() -> void:
         sb.content_margin_right = 18
         sb.content_margin_top = 8
         sb.content_margin_bottom = 8
+        # 信笺浮在画面上的投影（v0.10）
+        sb.shadow_color = Color(0.22, 0.13, 0.05, 0.40)
+        sb.shadow_size = 9
         _panel.add_theme_stylebox_override("panel", sb)
         _panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
         _panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -93,6 +105,8 @@ func _build_panel() -> void:
         _name_label = Label.new()
         _name_label.text = ""
         _apply_font(_name_label, _font_bold, 13)
+        _name_label.add_theme_color_override("font_shadow_color", Color(1, 1, 1, 0.55))
+        _name_label.add_theme_constant_override("shadow_offset_y", 1)
         _name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         vb.add_child(_name_label)
 
@@ -102,6 +116,9 @@ func _build_panel() -> void:
         _text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         _text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
         _apply_rtl_font(_text_label, 14)
+        # v0.10 关键修复：Godot 4 的 RichTextLabel 默认字色是近白色，
+        # 不覆盖的话角色台词就是「奶油底上的白字」。显式压成墨褐色。
+        _text_label.add_theme_color_override("default_color", TEXT_COLOR)
         vb.add_child(_text_label)
 
         _cursor = Label.new()
@@ -155,6 +172,8 @@ func _style_button(b: Button, font_size := 13) -> void:
         sb.content_margin_right = 16
         sb.content_margin_top = 7
         sb.content_margin_bottom = 7
+        sb.shadow_color = Color(0.22, 0.13, 0.05, 0.35)
+        sb.shadow_size = 6
         var sb_hover: StyleBoxFlat = sb.duplicate()
         sb_hover.bg_color = Color(1.0, 0.925, 0.80)
         var sb_press: StyleBoxFlat = sb.duplicate()
@@ -182,13 +201,18 @@ func show_line(who: String, text: String, kind: String) -> void:
         if first_show:
                 _play_entrance()
         if kind == "narrate" or who == "":
+                # 旁白：宋体 + 深墨色，像信纸上的一行引文
                 _name_label.visible = false
+                if _font_serif != null:
+                        _text_label.add_theme_font_override("normal_font", _font_serif)
                 _text_label.text = "[color=%s]%s[/color]" % [NARRATION_COLOR, text]
         else:
                 _name_label.visible = true
                 _name_label.text = "◆ %s" % who
                 var col: Color = NAME_COLORS.get(who, PANEL_BORDER)
                 _name_label.add_theme_color_override("font_color", col)
+                if _font_reg != null:
+                        _text_label.add_theme_font_override("normal_font", _font_reg)
                 _text_label.text = text
         _start_typing(text)
 

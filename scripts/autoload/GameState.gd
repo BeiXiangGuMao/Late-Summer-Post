@@ -9,10 +9,9 @@ extends Node
 ##   阿萤的发绳 #FF8C42 / 雨靴 #FFD23F
 
 const GAME_TITLE := "夏末邮局"
-const VERSION := "v0.9 预览内测版 · Day1-16 全线贯通"
+const VERSION := "v0.10 预览内测版 · Day1-16 全线贯通"
 const SAVE_PATH := "user://save.json"
 const META_PATH := "user://meta.json"
-const FEEDBACK_PATH := "user://feedback.json"
 
 const SAT_MIN := 0.68          # 褪色下限（Day13 青灰基调 #9BA8AB，与美术圣经一致）
 const FADE_START_DAY := 10     # 从第几天开始褪色
@@ -189,19 +188,3 @@ func mark_cold_open_seen() -> void:
         var f := FileAccess.open(META_PATH, FileAccess.WRITE)
         if f != null:
                 f.store_string(JSON.stringify({"cold_open_seen": true}))
-
-# ---------- 内测反馈（预览版内置问卷，写入 user://feedback.json） ----------
-
-func save_feedback(answers: Dictionary) -> bool:
-        var f := FileAccess.open(FEEDBACK_PATH, FileAccess.WRITE)
-        if f == null:
-                return false
-        var data := {
-                "version": VERSION,
-                "day": current_day,
-                "log_count": log_count(),
-                "answers": answers,
-                "time": Time.get_datetime_string_from_system(false, true),
-        }
-        f.store_string(JSON.stringify(data, "  "))
-        return true

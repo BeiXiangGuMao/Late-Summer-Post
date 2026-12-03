@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 02：喂猫
 ## 「邮票来了！」——邮票是邮局的橘猫，每天巡逻完整条巷子，第一站是小满家。
 ## 玩法：把 3 罐猫粮拖到碗边，邮票会一口一口吃掉；喂完打嗝收工。
@@ -23,14 +23,10 @@ var _hint: Label
 var _busy := false
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         # 地板提示圈（碗）
         var bowl := BowlDraw.new()
@@ -71,6 +67,7 @@ func _ready() -> void:
         _hint.add_theme_font_size_override("font_size", 14)
         _hint.add_theme_color_override("font_color", Color(1.0, 0.957, 0.878))
         _hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(_hint)
         add_child(_hint)
 
         var credit := Label.new()
@@ -84,6 +81,7 @@ func _ready() -> void:
         credit.add_theme_font_size_override("font_size", 10)
         credit.add_theme_color_override("font_color", Color(0.85, 0.75, 0.62))
         credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(credit, 3)
         add_child(credit)
 
 func _make_cat() -> Control:

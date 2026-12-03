@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 08：踩水花（Day 4 · 黄色雨靴）
 ## 「雨靴是要准备好的。万一它突然想开花了呢？」
 ## 玩法：点水洼，雨靴跳过去踩下去。踩中水洼中心的亮核 = 「开花」大水花，
@@ -42,14 +42,10 @@ var _prog: Label
 var _splash_pt: CPUParticles2D
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.45)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         _scene = SceneDraw.new()
         _scene.game = self
@@ -64,9 +60,11 @@ func _ready() -> void:
         var bold: FontFile = load(FONT_BOLD)
         _hint = _make_label(bold, 14, Color(1.0, 0.957, 0.878), -58)
         _hint.text = "点水洼，踩下去——踩中亮核，开出的花最大"
+        _apply_readable(_hint)
         add_child(_hint)
         _prog = _make_label(reg, 11, Color(0.9, 0.8, 0.7), -30)
         _prog.text = "水花 0 / 3"
+        _apply_readable(_prog)
         add_child(_prog)
 
         var credit := Label.new()
@@ -168,6 +166,8 @@ func _on_land(i: int, big: bool) -> void:
         _splash_pt.position = _boot_pos
         _splash_pt.restart()
         AudioManager.play_sfx("plop", -6.0 if big else -10.0)
+        if big:
+                finish_sparkle(_boot_pos + Vector2(0, -10.0), Color(0.85, 0.93, 1.0))
         if big:
                 AudioManager.play_sfx("splash", -4.0)
                 AudioManager.play_sfx("chime", -14.0)

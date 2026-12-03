@@ -1,4 +1,4 @@
-extends Control
+extends "res://scripts/micro/MicroBase.gd"
 ## 微机关 01：拧伞
 ## 「昨夜落了雨。阿萤说，把伞拧干挂到门后。」
 ## 玩法：按住伞面拖动旋转，累计拧满 3 圈 → 再点一下 → 挂上 → 完成。
@@ -23,14 +23,10 @@ var _hint: Label
 var _prog: Label
 
 func _ready() -> void:
+        super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
 
-        var dim := ColorRect.new()
-        dim.color = Color(0.08, 0.07, 0.06, 0.55)
-        dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(dim)
 
         # 门板与挂钩（静态装饰）
         var door_hook := HookDraw.new()
@@ -61,6 +57,7 @@ func _ready() -> void:
         _hint.add_theme_font_size_override("font_size", 14)
         _hint.add_theme_color_override("font_color", Color(1.0, 0.957, 0.878))
         _hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(_hint)
         add_child(_hint)
 
         _prog = Label.new()
@@ -74,6 +71,7 @@ func _ready() -> void:
         _prog.add_theme_font_size_override("font_size", 11)
         _prog.add_theme_color_override("font_color", Color(0.9, 0.8, 0.7))
         _prog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _apply_readable(_prog)
         add_child(_prog)
 
 # ---------- 伞面绘制（内部类） ----------
@@ -152,6 +150,7 @@ func _on_wrung() -> void:
 func _hang_up() -> void:
         AudioManager.play_sfx("paper")
         _hint.text = "伞乖乖待在门后了。"
+        finish_sparkle(Vector2(520, 104))
         var tw := create_tween()
         tw.set_parallel(true)
         tw.tween_property(_holder, "position", Vector2(520, 128), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
