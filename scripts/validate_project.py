@@ -14,16 +14,16 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-VALID_TYPES = {'narrate', 'say', 'bg', 'tint', 'bgm', 'sfx', 'particles', 'transition',
-               'set', 'log', 'intervention', 'micro', 'letter', 'choice', 'end'}
+VALID_TYPES = {'narrate', 'say', 'bg', 'tint', 'sat', 'bgm', 'sfx', 'particles', 'transition',
+               'set', 'log', 'intervention', 'micro', 'letter', 'choice', 'ending', 'end'}
 MICROS = {'umbrella', 'feed_cat', 'sort_letters', 'well_melon', 'cut_melon', 'stamp_album',
           'cancel_stamp', 'wash_bag', 'splash_boots', 'count_lights', 'firefly_sign',
           'stamp_rite', 'polish_stamp', 'polish_box', 'drop_letter', 'ink_bloom',
           'listen_cicada', 'open_box', 'tear_calendar', 'boots_bloom', 'stick_stamps'}
 BGS = {'bg_room', 'bg_alley', 'bg_office', 'bg_title', 'bg_road', 'bg_well', 'bg_river', 'bg_hill'}
-TINTS = {'none', 'dusk', 'evening', 'rain', 'typhoon'}
+TINTS = {'none', 'dusk', 'evening', 'rain', 'typhoon', 'grey', 'honey'}
 PARTICLES = {'none', 'dust', 'fireflies', 'rain'}
-BGMS = {'bgm_title', 'bgm_ying_a', 'bgm_ying_b', 'bgm_ying_c', 'amb_rain'}
+BGMS = {'bgm_title', 'bgm_ying_a', 'bgm_ying_b', 'bgm_ying_c', 'bgm_ying_d', 'amb_rain'}
 SFX = {'bell', 'stamp', 'paper', 'click', 'chime', 'plop', 'radio', 'splash',
        'cicada', 'cicada_low', 'tin', 'thunder', 'water'}
 TRANSITIONS = {'reveal', 'cover', 'fade_out', 'fade_in'}

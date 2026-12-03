@@ -1,0 +1,61 @@
+{
+  "day": 15,
+  "title": "八月二十四日 · 余波",
+  "date_text": "八月二十四日 · 星期日",
+  "weather": "青灰 · 世界褪到 55%，被拧干的颜色里有一点白",
+  "note": "Day15「余波 · 读」全量时间轴（褪色 45% + 青灰 #9BA8AB 染色，无 BGM 开场=终章前的静默）。台风离开的清晨 → 黄雨靴从下游找回（鞋尖朝外 · 干干净净亮晶晶，回收 Day4/Day9 伏笔）→ 去年夏天的照片上没有她（「照片只拍得下还在的人」）→ 下午婆婆交还塑料袋：十四封信 + 信背面的小字「举高一点」（她早就预演过救命的姿势）→ 乐章「读」：坐一下午读信 → letter14《出门之前》（未寄出的最后一封，「等我」）→ 十四封信全部交到小满手里 → 天黑前铺开信纸（纸比记性可靠）。引擎新增 sat 条目与 ending 条目在本日预热、终章启用。",
+  "entries": [
+    { "type": "narrate", "text": "八月二十四日，星期日。余波。" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "particles", "id": "dust" },
+    { "type": "tint", "id": "grey" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "台风在夜里离开，像它从没来过一样。" },
+    { "type": "narrate", "text": "清晨的天空是一种从未见过的颜色。不是蓝，不是灰。是青灰——像有人把整个世界的颜料，拧干了一遍。" },
+    { "type": "narrate", "text": "街上的树枝倒了一排。积水正在退。屋檐还在滴水，一滴，一滴，数得清的。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_river" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "阿萤的黄雨靴，被人从下游找了回来，摆在岸边。鞋尖朝外。" },
+    { "type": "narrate", "text": "干干净净的。亮晶晶的。" },
+    { "type": "narrate", "text": "婆婆把相册拿来给我看。那张照片，去年夏天在河边拍的。" },
+    { "type": "narrate", "text": "照片上，只有河，只有柳树，只有一小片空空的草地。" },
+    { "type": "narrate", "text": "照片上，没有她。" },
+    { "type": "narrate", "text": "——照片这种东西，原来是最诚实的。它只拍得下还在的人。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "下午，婆婆把那只塑料袋交给我。" },
+    { "type": "say", "who": "温婆婆", "text": "信是你的了。她写的信，从来都是写给你的。" },
+    { "type": "narrate", "text": "我打开袋子。十四封信，码得整整齐齐，橡皮筋还捆在上面。" },
+    { "type": "narrate", "text": "最上面一封的背面，有一行小字。是她的笔迹，圆圆的，用力按出来的——" },
+    { "type": "narrate", "text": "「要是信掉进水里，记得把它举高一点。举过头顶，浪就够不着了。」" },
+    { "type": "narrate", "text": "我到今天才知道，她早就预演过这一切。" },
+    { "type": "narrate", "text": "她在信的背面，把救命的姿势，教给了信。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "bgm", "id": "bgm_ying_a" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "——夏天结束了。乐章 · 读。——" },
+    { "type": "narrate", "text": "我坐了一下午，把信从第一封，读到最后一封。" },
+    { "type": "narrate", "text": "那些她写了一整个夏天的信。那些她以为寄不出去的信。" },
+    { "type": "narrate", "text": "全是写给十年后的爸爸妈妈的。也全是写给我的。" },
+    { "type": "narrate", "text": "最底下压着一封，纸上的日期是二十三日的清晨。她的字有点抖，落款只有两个字。" },
+    { "type": "letter", "id": "letter14" },
+    { "type": "narrate", "text": "（十四封信，从此都在你手里。想她的时候，随时可以再读一遍。）" },
+    { "type": "narrate", "text": "天黑之前，我在她的书桌上，铺开了一张新的信纸。" },
+    { "type": "narrate", "text": "婆婆说的。纸比记性可靠。" },
+
+    { "type": "narrate", "text": "——八月二十四日，星期日，青灰色的一天。" },
+    { "type": "narrate", "text": "她的话，一句一句，都在我这里。明天，该轮到我把它们捡回来了。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

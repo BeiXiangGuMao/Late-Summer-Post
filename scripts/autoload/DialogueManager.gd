@@ -8,8 +8,8 @@ extends Node
 ##   3. 数据格式为纯 JSON，写手（策划/文案）无需学习 Godot。
 ##
 ## 时间轴条目类型（全字段见《开发教程》第 3 章）：
-##   narrate / say / bg / tint / bgm / sfx / particles / transition / set /
-##   log / intervention / micro / letter / choice / end
+##   narrate / say / bg / tint / sat / bgm / sfx / particles / transition / set /
+##   log / intervention / micro / letter / choice / ending / end
 ##
 ## 步进规则（v0.2 修正）：
 ##   - 每层时间轴（主线 / 分支）各自维护 index；线性条目处理完立刻 +1；
@@ -30,8 +30,10 @@ signal request_tint(id: String)
 signal request_bgm(id: String)
 signal request_sfx(id: String)
 signal request_particles(id: String)                           # none / dust / fireflies / rain
+signal request_saturation(v: float)                             # 中途调整褪色度（终章色彩回暖）
 signal request_micro(id: String)
 signal request_letter(id: String)
+signal request_ending                                           # 结局卡（终章收束）
 signal request_transition(kind: String)                        # reveal / cover / fade_out / fade_in
 signal log_collected(id: String, text: String)
 signal timeline_finished
@@ -123,6 +125,9 @@ func _step() -> void:
                         "tint":
                                 request_tint.emit(String(e.get("id", "")))
                                 _cur_advance()
+                        "sat":
+                                request_saturation.emit(clampf(float(e.get("v", 1.0)), 0.0, 1.0))
+                                _cur_advance()
                         "bgm":
                                 request_bgm.emit(String(e.get("id", "")))
                                 _cur_advance()
@@ -160,6 +165,11 @@ func _step() -> void:
                                 _cur_advance()
                                 waiting_interactive = true
                                 request_letter.emit(String(e.get("id", "")))
+                                return
+                        "ending":
+                                _cur_advance()
+                                waiting_interactive = true
+                                request_ending.emit()
                                 return
                         "choice":
                                 _cur_advance()

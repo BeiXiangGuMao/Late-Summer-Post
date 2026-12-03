@@ -1,0 +1,131 @@
+{
+  "day": 16,
+  "title": "八月二十五日 · 终章 · 寄",
+  "date_text": "八月二十五日 · 星期一",
+  "weather": "蜜糖回暖 · 世界从 45% 一路亮回来，云很高",
+  "note": "Day16「终章 · 寄」全量时间轴（开场褪色 45% 青灰 → 投信 50% → 抬头 60%，蜜糖 #F7B267 染色回暖——色彩随寄信一路归位，全作色彩弧线的收束）。BGM《萤》态D「寄出」bgm_ying_d。钥匙与老邮戳传承（邮差的手，要举得比浪高）→ 第十五封信拼装：三处填空二选四（千人千面，文案来自她说过的话 / LOG 与邮票本，内联分支即时落笔 + paper 音效）→ 投信蒙太奇（paper ×3 / stamp / plop「咕咚」）→ 抬头看天「夏天还没有结束。它只是被装进了信封，一直寄着。」→ ending 条目触发结局卡（按本局干预次数判定 A/B/C，GameState.compute_ending 与 Web 版一致）。",
+  "entries": [
+    { "type": "narrate", "text": "八月二十五日，星期一。终章 · 寄。" },
+    { "type": "bgm", "id": "bgm_ying_d" },
+    { "type": "bg", "id": "bg_office" },
+    { "type": "particles", "id": "dust" },
+    { "type": "tint", "id": "grey" },
+    { "type": "sat", "v": 0.45 },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "上午，温婆婆把邮局最后的钥匙，放在柜台上，推到我面前。" },
+    { "type": "say", "who": "温婆婆", "text": "小满。邮局今天闭店。你要送的东西，得在今天寄出去。" },
+    { "type": "narrate", "text": "她从铁皮盒里，取出那枚五八年的老邮戳，放进我的手心。铁的，沉的，凉的。" },
+    { "type": "say", "who": "温婆婆", "text": "第一任局长传下来的。他说——邮差的手，要举得比浪高。" },
+    { "type": "say", "who": "温婆婆", "text": "现在，它归你了。" },
+    { "type": "narrate", "text": "我握着那枚邮戳，站在柜台后面，站了很久。" },
+    { "type": "narrate", "text": "然后我铺开信纸，开始写第十五封信。" },
+    { "type": "narrate", "text": "她说过的话，一句一句，都在我这里。我只需要，把它们捡回来。" },
+    { "type": "narrate", "text": "「十年后的爸爸妈妈：见字如面。我是小满，阿萤的哥哥。她的十四封信，我替她寄了。邮戳盖在她教我盖的位置，日期是今天。」" },
+    { "type": "narrate", "text": "（请从她说过的话中，为第十五封信挑出三句——每个人的第十五封信，都不一样。）" },
+
+    {
+      "type": "choice",
+      "prompt": "她曾经这样形容这个夏天——",
+      "options": [
+        { "text": "「萤火虫是提灯笼的邮递员，它们在送光的信。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "笔尖落下——「萤火虫是提灯笼的邮递员，它们在送光的信。」" }
+        ] },
+        { "text": "「邮筒是邮局的心脏，信放进去，就还在路上。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "笔尖落下——「邮筒是邮局的心脏，信放进去，就还在路上。」" }
+        ] },
+        { "text": "「雨靴亮晶晶的，踩水会开出花。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "笔尖落下——「雨靴亮晶晶的，踩水会开出花。」" }
+        ] },
+        { "text": "「夏天结束的时候，蝉会先知道。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "笔尖落下——「夏天结束的时候，蝉会先知道。它们不是叫得没力气了，是在数日子。」" }
+        ] }
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "她留给我的约定是——",
+      "options": [
+        { "text": "「拉钩，一百年不许变。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我写下那个雨天的小拇指——「拉钩，一百年不许变。」" }
+        ] },
+        { "text": "「等我这个夏天结束，哥哥要第一个看到我的信。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我写下台灯下那个夜晚——「等我这个夏天结束，哥哥要第一个看到我的信。」" }
+        ] },
+        { "text": "「哥哥的夏天有两件事：盖邮戳，和我。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我写给她，也写给自己——「哥哥的夏天有两件事：盖邮戳，和我。」" }
+        ] },
+        { "text": "「我把明天都写进信里了，所以明天肯定不会弄丢。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我写下那列小火车——「我把明天都写进信里了，所以明天肯定不会弄丢。」" }
+        ] }
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "最后，我想替她对你们说——",
+      "options": [
+        { "text": "「查无此处，也是一处。信到了。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我替她写下——「查无此处，也是一处。信到了。」" }
+        ] },
+        { "text": "「晕开的字，也算寄到了。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我替她写下那朵五瓣的晕花——「晕开的字，也算寄到了。」" }
+        ] },
+        { "text": "「要把它举高一点，浪就够不着了。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我替她写下那个姿势——「要把它举高一点，浪就够不着了。」" }
+        ] },
+        { "text": "「我攒够了。海上不远。」", "flags": {}, "nodes": [
+          { "type": "sfx", "id": "paper" },
+          { "type": "narrate", "text": "我替她写下那本邮票——「我攒够了。海上不远。」落笔的时候，我的手很稳。" }
+        ] }
+      ]
+    },
+
+    { "type": "narrate", "text": "信写完了。浪够不着它，因为它已经在路上。" },
+    { "type": "narrate", "text": "——小满，替阿萤执笔。" },
+    { "type": "narrate", "text": "我把十五封信摞在一起——她的十四封，我的这一封——装进帆布邮包，背上肩。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_alley" },
+    { "type": "tint", "id": "honey" },
+    { "type": "sat", "v": 0.5 },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "镇口。红色邮筒。掉漆的地方，被擦得亮亮的。" },
+    { "type": "narrate", "text": "我抽出第一封——她的第一封——贴上邮票，投了进去。" },
+    { "type": "sfx", "id": "paper" },
+    { "type": "narrate", "text": "第二封。第三封。第四封。" },
+    { "type": "sfx", "id": "paper" },
+    { "type": "narrate", "text": "第十三封。第十四封。" },
+    { "type": "sfx", "id": "paper" },
+    { "type": "narrate", "text": "最后一封，我按在她教我盖戳的位置，盖上了那枚老邮戳。" },
+    { "type": "sfx", "id": "stamp" },
+    { "type": "narrate", "text": "日期是今天。清清楚楚。像一枚小太阳。" },
+    { "type": "narrate", "text": "投进去的时候，邮筒咕咚响了一声。" },
+    { "type": "sfx", "id": "plop" },
+    { "type": "narrate", "text": "信落底的声音。它活了。" },
+
+    { "type": "transition", "kind": "cover" },
+    { "type": "bg", "id": "bg_road" },
+    { "type": "sat", "v": 0.6 },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "我抬起头。台风过境之后，云被洗得很高很高。" },
+    { "type": "narrate", "text": "蝉在叫。今年的蝉，叫到最后一刻了。" },
+    { "type": "narrate", "text": "夏天还没有结束。" },
+    { "type": "narrate", "text": "它只是被装进了信封，一直寄着。" },
+    { "type": "ending" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

@@ -137,7 +137,11 @@ func _build_menu() -> void:
 
         # 主标题（盖章式入场在 _show_menu 触发）
         _title_label = Label.new()
-        _title_label.text = "夏末邮局"
+        # 真结局 C 达成后，主标题进化为她的最后一句话（与 Web 版 mainTitle 一致）
+        if GameState.ending_seen.has("C"):
+                _title_label.text = "等我这个夏天结束"
+        else:
+                _title_label.text = "夏末邮局"
         _title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         _title_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
         _title_label.offset_top = 52

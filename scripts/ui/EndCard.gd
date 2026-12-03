@@ -156,9 +156,14 @@ func setup(day: int) -> void:
         _day = day
         if _title_label != null:
                 _title_label.text = "—— 第 %d 日 完 ——" % _day
+                if day >= 16:
+                        _title_label.text = "—— 全线贯通 · 寄出 ——"
                 _thanks_label.text = _thanks_text()
                 var q3: Label = _question_labels[2]
-                q3.text = "3. 想立刻玩到第 %d 日吗？" % (_day + 1)
+                if day >= 16:
+                        q3.text = "3. 把这个故事，推荐给一个会好好保管它的人。"
+                else:
+                        q3.text = "3. 想立刻玩到第 %d 日吗？" % (_day + 1)
 
 func _thanks_text() -> String:
         match _day:
@@ -167,7 +172,14 @@ func _thanks_text() -> String:
                 13:
                         return "反馈已封缄，寄往开发组。谢谢你陪着小满走到这里。\n下一版预告：第 14 日 · 八月二十三日，台风过境。记得，举高一点。"
                 14:
-                        return "台风过境。十四封信，一封都没有湿。\n剩下的事，交给八月二十四日——以及那封她替我们所有人写好的信。"
+                        return "反馈已封缄，寄往开发组。谢谢你陪着小满走到这里。\n下一版预告：第 15-16 日 · 余波「读」，与终章「寄」。"
+                15:
+                        return "反馈已封缄，寄往开发组。谢谢你陪着小满走到这里。\n明日终章：温婆婆的钥匙、三句她说过的话，与镇口的红色邮筒。"
+                16:
+                        var seen: String = "、".join(PackedStringArray(GameState.ending_seen))
+                        if seen == "":
+                                seen = "——"
+                        return "夏天寄出去了。谢谢你替小满走完这十六天。\n已抵达的结局：%s · 换一种选择再走一遍，会遇见另一种夏天。" % seen
                 _:
                         return "反馈已封缄，寄往开发组。谢谢你陪着小满走到这里。\n下一版预告：第 11-15 日 · 撕掉的日历、雨靴开花，与「等我这个夏天结束」。"
 

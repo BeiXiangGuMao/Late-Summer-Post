@@ -8,13 +8,14 @@ extends Node
 ##                   抽离低频持续音（v0.6 已入库）
 ##   态 C「雨」    —— bgm_ying_c，8 月 23 日：同一进行只剩钢琴单音 + 雨声垫
 ##                   + 低频持续音（v0.8 已入库）
-##   态 D「寄出」  —— 终章变奏（TODO 正式版）
-
+##   态 D「寄出」  —— bgm_ying_d，终章变奏：回到 66bpm，琶音回到原位 +
+##                   高八度应答句 + 暖铃收尾——夏天寄出去了（v0.9 已入库）
 const BGM := {
         "bgm_title": "res://assets/audio/bgm/bgm_title.wav",
         "bgm_ying_a": "res://assets/audio/bgm/bgm_ying_a.wav",
         "bgm_ying_b": "res://assets/audio/bgm/bgm_ying_b.wav",
         "bgm_ying_c": "res://assets/audio/bgm/bgm_ying_c.wav",
+        "bgm_ying_d": "res://assets/audio/bgm/bgm_ying_d.wav",
         "amb_rain": "res://assets/audio/bgm/amb_rain.wav",
 }
 

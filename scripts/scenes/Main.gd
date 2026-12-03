@@ -14,6 +14,7 @@ const LetterReaderScript := preload("res://scripts/ui/LetterReader.gd")
 const CalendarSaveScript := preload("res://scripts/ui/CalendarSave.gd")
 const PauseMenuScript := preload("res://scripts/ui/PauseMenu.gd")
 const EndCardScript := preload("res://scripts/ui/EndCard.gd")
+const EndingCardScript := preload("res://scripts/ui/EndingCard.gd")
 const MicroUmbrella := preload("res://scripts/micro/MicroUmbrella.gd")
 const MicroFeedCat := preload("res://scripts/micro/MicroFeedCat.gd")
 const MicroSortLetters := preload("res://scripts/micro/MicroSortLetters.gd")
@@ -64,6 +65,8 @@ const TINTS := {
         "evening": Color(0.72, 0.62, 0.68),
         "rain": Color(0.68, 0.72, 0.82),
         "typhoon": Color8(0x1c, 0x24, 0x30),   # 台风日青蓝暗调 #1C2430（褪色 45% 叠加）
+        "grey": Color8(0x9b, 0xa8, 0xab),      # 余波青灰 #9BA8AB（Day15/16 开场基调）
+        "honey": Color8(0xf7, 0xb2, 0x67),     # 蜜糖 #F7B267（终章投信段色彩回暖）
 }
 
 var _bg_root: Control
@@ -307,9 +310,11 @@ func _connect_signals() -> void:
         DialogueManager.request_bgm.connect(_on_request_bgm)
         DialogueManager.request_sfx.connect(_on_request_sfx)
         DialogueManager.request_particles.connect(_on_request_particles)
+        DialogueManager.request_saturation.connect(_on_request_saturation)
         DialogueManager.request_transition.connect(_on_request_transition)
         DialogueManager.request_micro.connect(_on_request_micro)
         DialogueManager.request_letter.connect(_on_request_letter)
+        DialogueManager.request_ending.connect(_on_request_ending)
         DialogueManager.log_collected.connect(_on_log_collected)
         DialogueManager.timeline_finished.connect(_on_timeline_finished)
         DialogueManager.day_ended.connect(_on_day_ended)
@@ -405,6 +410,37 @@ func _on_request_particles(id: String) -> void:
         _pt_flies.visible = id == "fireflies"
         _pt_rain.emitting = id == "rain"
         _pt_rain.visible = id == "rain"
+
+## 中途调整褪色度（终章色彩回暖：0.45 青灰 → 0.5 → 0.6 蜜糖）。
+## 空值保护 + 1.2s 缓动补间，两层背景同步过渡。
+func _on_request_saturation(v: float) -> void:
+        var from_top: float = _bg_mat_top.get_shader_parameter("saturation") if _bg_mat_top != null else v
+        var from_bottom: float = _bg_mat_bottom.get_shader_parameter("saturation") if _bg_mat_bottom != null else v
+        var tw := create_tween()
+        tw.set_parallel(true)
+        tw.tween_method(_set_mat_sat_top, float(from_top), v, 1.2)
+        tw.tween_method(_set_mat_sat_bottom, float(from_bottom), v, 1.2)
+
+func _set_mat_sat_top(v: float) -> void:
+        if _bg_mat_top != null:
+                _bg_mat_top.set_shader_parameter("saturation", v)
+
+func _set_mat_sat_bottom(v: float) -> void:
+        if _bg_mat_bottom != null:
+                _bg_mat_bottom.set_shader_parameter("saturation", v)
+
+## 结局卡（终章收束）：挂覆盖层，选完后交还时间轴继续走 fade_out / end。
+func _on_request_ending() -> void:
+        _dialogue_box.hide_box()
+        _hide_portraits()
+        var card := EndingCardScript.new()
+        _overlay_layer.add_child(card)
+        card.finished.connect(_on_ending_finished.bind(card))
+
+func _on_ending_finished(card) -> void:
+        card.queue_free()
+        _dialogue_box.show_box()
+        DialogueManager.resume()
 
 func _on_request_bgm(id: String) -> void:
         AudioManager.play_bgm(id)
@@ -598,7 +634,8 @@ func _on_save_done(saved: bool, cal) -> void:
         if saved:
                 # 撕下的这一页已经装进邮包：存档推进到次日，
                 # 「继续旅程」从新的一天开始，不再重玩刚通关的日子。
-                GameState.current_day = mini(finished_day + 1, 15)
+                # 第 16 日（终章）通关后停在 16：「继续旅程」= 重温终章与三结局。
+                GameState.current_day = mini(finished_day + 1, 16)
                 GameState.save_game()
         var endcard := EndCardScript.new()
         _overlay_layer.add_child(endcard)
