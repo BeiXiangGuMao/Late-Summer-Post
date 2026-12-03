@@ -6,13 +6,15 @@ extends Node
 ##   态 A「日常」  —— bgm_ying_a，木吉他 + 钢琴小样（当前为合成占位）
 ##   态 B「倒计时」—— bgm_ying_b，Day10-12：同旋律降速 66→54bpm + 琶音下移八度 +
 ##                   抽离低频持续音（v0.6 已入库）
-##   态 C「雨」    —— 8 月 23 日，只剩钢琴单音（TODO 正式版）
+##   态 C「雨」    —— bgm_ying_c，8 月 23 日：同一进行只剩钢琴单音 + 雨声垫
+##                   + 低频持续音（v0.8 已入库）
 ##   态 D「寄出」  —— 终章变奏（TODO 正式版）
 
 const BGM := {
         "bgm_title": "res://assets/audio/bgm/bgm_title.wav",
         "bgm_ying_a": "res://assets/audio/bgm/bgm_ying_a.wav",
         "bgm_ying_b": "res://assets/audio/bgm/bgm_ying_b.wav",
+        "bgm_ying_c": "res://assets/audio/bgm/bgm_ying_c.wav",
         "amb_rain": "res://assets/audio/bgm/amb_rain.wav",
 }
 
@@ -28,6 +30,8 @@ const SFX := {
         "cicada": "res://assets/audio/sfx/sfx_cicada.wav",
         "cicada_low": "res://assets/audio/sfx/sfx_cicada_low.wav",
         "tin": "res://assets/audio/sfx/sfx_tin.wav",
+        "thunder": "res://assets/audio/sfx/sfx_thunder.wav",
+        "water": "res://assets/audio/sfx/sfx_water.wav",
 }
 
 var _bgm_player: AudioStreamPlayer

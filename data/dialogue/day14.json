@@ -1,0 +1,162 @@
+{
+  "day": 14,
+  "title": "八月二十三日 · 台风过境",
+  "date_text": "八月二十三日 · 星期六",
+  "weather": "台风 · 世界褪色 45%，只剩雨靴黄和信纸白",
+  "note": "Day14「台风过境」全量时间轴（褪色 45% + 青蓝暗调 #1C2430，BGM《萤》态C「雨」bgm_ying_c）。三重干预在此收束（第六次干预 ×3 选择，无论怎么选，路都通向河边）：抢邮包（iv_seize_bag：她翻窗只带走信）/ 放行 → 喊别走河边（iv_block_river：石桥漫水，她回到河边）/ 沉默 → 最后的拉钩（iv_hook_promise 双分支：抱住她说别去 / 帮她把封口再压一遍）→「邮差的手，要举得比浪高」的应验与 LOG-17「拉钩，一百年不许变」。雷声（sfx_thunder）与泄洪（sfx_water）为新增程序合成音效；台风场景复用现有背景 + typhoon 染色，正式版再补专属背景。本日无读信环节——letter14《出门之前》留给八月二十四日。",
+  "entries": [
+    { "type": "narrate", "text": "八月二十三日，星期六。台风过境。" },
+    { "type": "bgm", "id": "bgm_ying_c" },
+    { "type": "bg", "id": "bg_room" },
+    { "type": "particles", "id": "rain" },
+    { "type": "tint", "id": "typhoon" },
+    { "type": "transition", "kind": "reveal" },
+
+    { "type": "narrate", "text": "清晨五点，风把窗纸吹得像鼓面。" },
+    { "type": "narrate", "text": "我在床上听见她起床的声音。很轻。放水声。叠东西的声音。然后，是拉链的声音。" },
+    { "type": "narrate", "text": "我睁开眼的时候，她已经站在门口了。" },
+    { "type": "narrate", "text": "她穿着雨衣。背上背着那只洗得发白的帆布邮包——十四封信，在包里码得整整齐齐。" },
+    { "type": "narrate", "text": "她看见我醒了，愣了一下，然后笑了，像被抓到偷吃糖果的样子。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥，我出去一下下。买早饭。" },
+    { "type": "say", "who": "小满", "text": "阿萤。" },
+    { "type": "narrate", "text": "雨声在门外吼。她站在门口，一边肩高，一边肩低，像随时要冲进雨里。" },
+
+    {
+      "type": "choice",
+      "prompt": "她肩上，是那只帆布邮包。",
+      "options": [
+        { "text": "冲过去，抢下邮包，锁进柜子。", "flags": { "iv_seize_bag": true }, "nodes": [
+          { "type": "intervention", "day": 14, "action": "从她肩上扯下邮包，锁进柜子", "result": "她答应得太安静；十分钟后翻窗离开，只带走十四封信——塞在一只塑料袋里，用手攥着" },
+          { "type": "narrate", "text": "我扑过去，从她肩上扯下邮包，塞进柜子，上了锁。钥匙塞进我最深的口袋。" },
+          { "type": "narrate", "text": "她站在原地，看着柜子，没有喊，没有抢。" },
+          { "type": "say", "who": "阿萤", "text": "……好。" },
+          { "type": "narrate", "text": "她答应得太安静了。安静得像一场让步。" },
+          { "type": "narrate", "text": "她低下头，走回自己房间，关上门。" },
+          { "type": "narrate", "text": "十分钟后，窗户开合的声音。我冲进去——床上没有人。" },
+          { "type": "narrate", "text": "桌上，饼干盒开着。信，不在了。" },
+          { "type": "narrate", "text": "她翻窗走了。只带走了信——十四封信，没有邮包，塞在一只普通的塑料袋里，用手攥着。" }
+        ] },
+        { "text": "不抢。她说买早饭，就让她去买早饭。", "flags": {}, "nodes": [
+          { "type": "narrate", "text": "我看着她，一个字都没有说。" },
+          { "type": "narrate", "text": "我告诉自己：她只是去买早饭。她只是穿着雨衣去镇口买早饭。" },
+          { "type": "narrate", "text": "人在骗自己的时候，耳朵会自动关机。" },
+          { "type": "narrate", "text": "她背上邮包，推开了门。" }
+        ] }
+      ]
+    },
+
+    { "type": "narrate", "text": "门还开着一条缝。雨声灌进来。" },
+
+    {
+      "type": "choice",
+      "prompt": "她还没走远。你还有一句话的功夫。",
+      "options": [
+        { "text": "追出去，求她：别走河边。", "flags": { "iv_block_river": true }, "nodes": [
+          { "type": "intervention", "day": 14, "action": "追到屋檐下，喊她别走河边", "result": "她大声答应了，答应得那么真；可台风在夜里改了道，石桥漫水，她站在桥头看了很久，然后回到了河边" },
+          { "type": "narrate", "text": "我追到屋檐下，雨砸在雨棚上，声音大得要喊。" },
+          { "type": "say", "who": "小满", "text": "阿萤——别走河边！水涨了！" },
+          { "type": "narrate", "text": "她回过头，雨顺着她的雨衣帽檐流下来，像一层小小的瀑布。" },
+          { "type": "say", "who": "阿萤", "text": "好——" },
+          { "type": "narrate", "text": "她大声答应了。答应得那么干脆，那么真。" },
+          { "type": "narrate", "text": "于是她走向了村口的石桥。" },
+          { "type": "narrate", "text": "——台风在夜里改了道。七点二十分，桥面漫水，镇里拉了警戒线。" },
+          { "type": "narrate", "text": "她站在桥头看了很久很久。然后她转过身。" },
+          { "type": "narrate", "text": "回到了河边。" }
+        ] },
+        { "text": "什么都不说。说出口的话，只会被雨吃掉。", "flags": {}, "nodes": [
+          { "type": "narrate", "text": "我把到嘴边的话咽了回去。" },
+          { "type": "narrate", "text": "反正说了她也会去。反正雨这么大，哪条路都不安全。反正——" },
+          { "type": "narrate", "text": "反正，是我先没有拦她的。" }
+        ] }
+      ]
+    },
+
+    { "type": "narrate", "text": "她站在雨棚下，回头看我。水汽糊在她睫毛上。" },
+    { "type": "bg", "id": "bg_alley" },
+
+    {
+      "type": "choice",
+      "prompt": "这是你最后的机会。你想留下什么给她？",
+      "options": [
+        { "text": "抱住她，说：别去。", "flags": { "iv_hook_promise": true }, "nodes": [
+          { "type": "intervention", "day": 14, "action": "冲进雨里抱住她，说：别去", "result": "「……哥哥最没用了。」——那是她十三年里第一次说重话；随后是小拇指勾住小拇指的拉钩" },
+          { "type": "narrate", "text": "我冲进雨里，抱住了她。" },
+          { "type": "say", "who": "小满", "text": "别去。" },
+          { "type": "narrate", "text": "她整个人僵了一下。" },
+          { "type": "say", "who": "阿萤", "text": "……哥哥最没用了。" },
+          { "type": "narrate", "text": "那是她十三年里，第一次对我说重话。" },
+          { "type": "narrate", "text": "雨声很大，这句话我却听得清清楚楚。" },
+          { "type": "narrate", "text": "然后她把脸埋进我的雨衣，闷闷地说：" },
+          { "type": "say", "who": "阿萤", "text": "对不起。……对不起嘛。" },
+          { "type": "narrate", "text": "她退开一步，伸出小拇指。" },
+          { "type": "say", "who": "阿萤", "text": "拉钩。等我寄完信回来，这个夏天就结束了。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥要说再见，不许哭。一百年，不许变。" },
+          { "type": "narrate", "text": "小拇指勾着小拇指。她的手指凉得像雨水，用力得像锚。" }
+        ] },
+        { "text": "不拦她。帮她把每个信封的封口，再压一遍。", "flags": { "iv_hook_promise": true }, "nodes": [
+          { "type": "intervention", "day": 14, "action": "蹲下来，把十四封信的封口一个一个再压一遍", "result": "她站在雨棚下等了很久；然后是小拇指勾住小拇指的拉钩" },
+          { "type": "narrate", "text": "我没有拦她。" },
+          { "type": "narrate", "text": "我蹲下来，把她塑料袋里的信，一封一封拿出来，把每个封口又压了一遍。" },
+          { "type": "narrate", "text": "她站在雨棚下看着我，一动不动。十四封信，我压了很久。她也等了很久。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥，你手好稳。" },
+          { "type": "say", "who": "小满", "text": "……嗯。" },
+          { "type": "say", "who": "阿萤", "text": "拉钩吧。等我寄完信回来，这个夏天就结束了。" },
+          { "type": "say", "who": "阿萤", "text": "哥哥不许哭。一百年，不许变。" },
+          { "type": "narrate", "text": "小拇指勾着小拇指。她的手指凉得像雨水，用力得像锚。" }
+        ] }
+      ]
+    },
+
+    { "type": "log", "id": "LOG-17", "text": "拉钩，一百年不许变。——阿萤，八月二十三日" },
+    { "type": "narrate", "text": "她放下手，退进雨里。" },
+    { "type": "say", "who": "阿萤", "text": "哥哥再见！" },
+    { "type": "narrate", "text": "她朝我挥了挥手，转过身。雨一下子就把她吞掉了。" },
+    { "type": "narrate", "text": "那是我最后一次看见她站着的样子。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "sfx", "id": "thunder" },
+
+    { "type": "bg", "id": "bg_office" },
+    { "type": "transition", "kind": "fade_in" },
+    { "type": "narrate", "text": "上午七点四十分。邮车提前来了——婆婆和我把最后一批交接邮件搬上车，雨大得两个人说不出整句话。" },
+    { "type": "say", "who": "温婆婆", "text": "小满！阿萤呢？！" },
+    { "type": "say", "who": "小满", "text": "她说去买早饭——" },
+    { "type": "narrate", "text": "婆婆的脸色，唰地一下白了。" },
+    { "type": "say", "who": "温婆婆", "text": "她要寄信！邮车改了线，她一定以为是老时间——她去村口大路了！" },
+    { "type": "narrate", "text": "我丢下邮包就跑。" },
+
+    { "type": "bg", "id": "bg_road" },
+    { "type": "narrate", "text": "雨往横里刮，路灯还亮着，光影在水里抖成一片。大路上没有人。" },
+    { "type": "narrate", "text": "只有河边那条近道，泥地上有一行小小的鞋印。鞋头朝外，很密，很急。" },
+
+    { "type": "bg", "id": "bg_river" },
+    { "type": "narrate", "text": "我沿着脚印跑。雨把我的眼睛浇成一片白。" },
+    { "type": "narrate", "text": "脚印在河堤的台阶处，混进了水里。" },
+    { "type": "narrate", "text": "河水已经漫过台阶第三级。浑黄的水面上，浮着树枝、泡沫，和一顶红色的旧雨伞。" },
+    { "type": "narrate", "text": "我看见她了。" },
+    { "type": "narrate", "text": "在对岸的浅滩边上。雨衣。小小的个子。" },
+    { "type": "narrate", "text": "她走得很小心。每一脚都试着踩。她在避水。她在保护那些信。" },
+    { "type": "narrate", "text": "上游的山塘满了，泄洪的水比雨来得早。" },
+    { "type": "sfx", "id": "water" },
+    { "type": "narrate", "text": "水是一瞬间下来的。" },
+    { "type": "narrate", "text": "没有吼声。就像一整条河，忽然决定往前挪了一步。" },
+    { "type": "narrate", "text": "她被水推了一下，跪在水里，又站起来。" },
+    { "type": "narrate", "text": "她把那只塑料袋，从怀里举了起来。" },
+    { "type": "narrate", "text": "举过头顶。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "tint", "id": "rain" },
+    { "type": "transition", "kind": "fade_in" },
+    { "type": "narrate", "text": "——要是信掉进水里，记得把它举高一点。举过头顶，浪就够不着了。" },
+    { "type": "narrate", "text": "后来的事，我记不清顺序了。" },
+    { "type": "narrate", "text": "大人们把我拉上岸。有人喊，有人哭，有人打手电。雨一直下。" },
+    { "type": "narrate", "text": "他们把她抬上岸的时候，她的两只手，还保持着上举的姿势。" },
+    { "type": "narrate", "text": "掌心向上，托着那只塑料袋。" },
+    { "type": "narrate", "text": "十四封信。" },
+    { "type": "narrate", "text": "一封都没有湿。" },
+
+    { "type": "narrate", "text": "八月二十三日，台风过境。" },
+    { "type": "narrate", "text": "十三岁的阿萤，把她的夏天寄了出去。" },
+    { "type": "narrate", "text": "邮差的手，要举得比浪高。——她做到了。" },
+    { "type": "transition", "kind": "fade_out" },
+    { "type": "end" }
+  ]
+}

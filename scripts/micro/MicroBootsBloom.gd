@@ -243,7 +243,7 @@ class SceneDraw extends Control:
                 draw_colored_polygon(hill, Color(game.HILL_COL.r, game.HILL_COL.g, game.HILL_COL.b, 0.75))
                 # 村子屋影
                 draw_rect(Rect2(430, 168, 54, 30), Color(0.52, 0.50, 0.50, 0.8), true)
-                draw_polygon(PackedVector2Array([Vector2(424, 170), Vector2(457, 152), Vector2(490, 170)]), Color(0.47, 0.45, 0.46, 0.85))
+                draw_polygon(PackedVector2Array([Vector2(424, 170), Vector2(457, 152), Vector2(490, 170)]), PackedColorArray([Color(0.47, 0.45, 0.46, 0.85)]))
                 draw_rect(Rect2(508, 178, 34, 20), Color(0.55, 0.53, 0.52, 0.75), true)
 
         func _draw_road() -> void:
@@ -268,9 +268,9 @@ class SceneDraw extends Control:
                         var col: Color = game.PUDDLE_COL
                         if game._hover == i and not bloomed:
                                 col = Color(0.62, 0.70, 0.78, 0.95)
-                        draw_ellipse(c, Vector2(w * 0.5, h), col)
+                        _draw_ellipse(c, Vector2(w * 0.5, h), col)
                         # 天光反射
-                        draw_ellipse(c + Vector2(0, -h * 0.25), Vector2(w * 0.30, h * 0.4), game.PUDDLE_LIGHT)
+                        _draw_ellipse(c + Vector2(0, -h * 0.25), Vector2(w * 0.30, h * 0.4), game.PUDDLE_LIGHT)
                         if bloomed:
                                 # 涟漪：一圈一圈往外开
                                 var age: float = game._t - float(game._bloomed[i])
@@ -319,7 +319,7 @@ class SceneDraw extends Control:
                 var pos := Vector2(game._char_pos.x, game._char_pos.y + bob)
                 draw_set_transform(pos, 0.0, Vector2(1.0 + 0.07 * sq, 1.0 - 0.09 * sq))
                 # 影子
-                draw_ellipse(Vector2(0, 2), Vector2(16, 4), Color(0, 0, 0, 0.18))
+                _draw_ellipse(Vector2(0, 2), Vector2(16, 4), Color(0, 0, 0, 0.18))
                 # 雨靴（黄，永不褪色）
                 draw_rect(Rect2(-12, -15, 10, 15), game.BOOTS_COL, true)
                 draw_rect(Rect2(2, -15, 10, 15), game.BOOTS_COL, true)

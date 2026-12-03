@@ -20,6 +20,7 @@ const NAME_COLORS := {
         "老周": Color("8ba7ab"),
         "王阿婆": Color("c9a063"),
         "县里干事": Color("9aa5a8"),
+        "温婆婆": Color("a8b5a0"),   # 邮局老局长 · 雨苔青
 }
 
 const PANEL_BG := Color(1.0, 0.957, 0.878, 0.96)        # 奶油 #FFF4E0

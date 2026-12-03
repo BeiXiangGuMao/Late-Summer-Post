@@ -9,7 +9,7 @@ extends Node
 ##   阿萤的发绳 #FF8C42 / 雨靴 #FFD23F
 
 const GAME_TITLE := "夏末邮局"
-const VERSION := "v0.7 预览内测版 · Day1-12"
+const VERSION := "v0.8 预览内测版 · Day1-14"
 const SAVE_PATH := "user://save.json"
 const META_PATH := "user://meta.json"
 const FEEDBACK_PATH := "user://feedback.json"
@@ -17,14 +17,16 @@ const FEEDBACK_PATH := "user://feedback.json"
 const SAT_MIN := 0.68          # 褪色下限（Day13 青灰基调 #9BA8AB，与美术圣经一致）
 const FADE_START_DAY := 10     # 从第几天开始褪色
 const FADE_PER_DAY := 0.08     # 每日褪色量
-const LOG_TOTAL := 15          # LOG-01 ~ LOG-13 主线 + LOG-14/15（倒计时追加）
+const LOG_TOTAL := 17          # LOG-01 ~ 13 主线 + LOG-14~17（倒计时与告别追加）
 
-## 日程表（冷开场基准：8/23 星期六 → Day1 = 八月八日 · 星期五）
+## 日程表（冷开场基准：8/23 星期六 → Day1 = 八月八日 · 星期五）。
+## v0.8 收束：第十三日 = 八月二十二日（台风前夜）、第十四日 = 八月二十三日（台风过境）。
+## 八月二十 / 二十一日是「空白」——被守候与失眠吞掉的两天，在 day13 开场用旁白带过。
 const DAY_NAMES := {
         1: "八月八日", 2: "八月九日", 3: "八月十日", 4: "八月十一日",
         5: "八月十二日", 6: "八月十三日", 7: "八月十四日", 8: "八月十五日",
         9: "八月十六日", 10: "八月十七日", 11: "八月十八日", 12: "八月十九日",
-        13: "八月二十日", 14: "八月二十一日", 15: "八月二十二日", 16: "八月二十三日",
+        13: "八月二十二日", 14: "八月二十三日", 15: "八月二十四日",
 }
 
 func day_name(day: int) -> String:
@@ -67,6 +69,8 @@ func add_intervention(day: int, action: String, result: String) -> void:
 func saturation_for_day(day: int) -> float:
         if day < FADE_START_DAY:
                 return 1.0
+        if day >= 14:
+                return 0.55   # 台风日：褪到 45%，青蓝暗调（#1C2430 染色由时间轴 tint 条目接管）
         return max(SAT_MIN, 1.0 - FADE_PER_DAY * float(day - FADE_START_DAY + 1))
 
 func set_day(day: int) -> void:
@@ -115,14 +119,14 @@ func load_game() -> bool:
                 DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
                 push_warning("GameState: save.json 损坏，已删除（重新开始）")
                 return false
-        current_day = clampi(int(data.get("day", 1)), 1, 16)
+        current_day = clampi(int(data.get("day", 1)), 1, 15)
         var fl = data.get("flags", {})
         flags = fl if typeof(fl) == TYPE_DICTIONARY else {}
         var iv = data.get("intervention_log", [])
         intervention_log = iv if typeof(iv) == TYPE_ARRAY else []
         var lg = data.get("log_collected", [])
         log_collected = lg if typeof(lg) == TYPE_ARRAY else []
-        saturation = clampf(float(data.get("saturation", saturation_for_day(current_day))), SAT_MIN, 1.0)
+        saturation = clampf(float(data.get("saturation", saturation_for_day(current_day))), 0.0, 1.0)
         return true
 
 # ---------- 存档预览（标题界面显示撕到第几页） ----------
@@ -136,7 +140,7 @@ func peek_save_day() -> int:
         var data = JSON.parse_string(f.get_as_text())
         if typeof(data) != TYPE_DICTIONARY:
                 return 0
-        return clampi(int(data.get("day", 0)), 0, 16)
+        return clampi(int(data.get("day", 0)), 0, 15)
 
 # ---------- 元数据（冷开场是否看过） ----------
 

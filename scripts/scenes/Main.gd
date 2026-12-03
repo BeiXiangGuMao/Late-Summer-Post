@@ -34,6 +34,7 @@ const MicroListenCicada := preload("res://scripts/micro/MicroListenCicada.gd")
 const MicroOpenBox := preload("res://scripts/micro/MicroOpenBox.gd")
 const MicroTearCalendar := preload("res://scripts/micro/MicroTearCalendar.gd")
 const MicroBootsBloom := preload("res://scripts/micro/MicroBootsBloom.gd")
+const MicroStickStamps := preload("res://scripts/micro/MicroStickStamps.gd")
 
 const SAT_SHADER := "res://scripts/fx/fade_sat.gdshader"
 const PEEL_SHADER := "res://scripts/fx/peel.gdshader"
@@ -62,6 +63,7 @@ const TINTS := {
         "dusk": Color(0.88, 0.72, 0.72),
         "evening": Color(0.72, 0.62, 0.68),
         "rain": Color(0.68, 0.72, 0.82),
+        "typhoon": Color8(0x1c, 0x24, 0x30),   # 台风日青蓝暗调 #1C2430（褪色 45% 叠加）
 }
 
 var _bg_root: Control
@@ -167,18 +169,19 @@ func _build_layers() -> void:
         _fx_vignette.material = gm
         add_child(_fx_vignette)
 
-        # 覆盖层（读信器 / 撕日历 / 终幕 / 暂停）
-        _overlay_layer = Control.new()
-        _overlay_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        _overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        add_child(_overlay_layer)
-
-        # 黑场
+        # 黑场（v0.8 层序修复：黑场在覆盖层之下——fade_out 转场盖住「戏」，
+        # 但不许把撕日历存档 / 读信器 / 终幕卡片 / 暂停菜单一并盖成黑屏）
         _fx_fade = ColorRect.new()
         _fx_fade.color = Color(0, 0, 0, 0)
         _fx_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         _fx_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
         add_child(_fx_fade)
+
+        # 覆盖层（读信器 / 撕日历 / 终幕 / 暂停）
+        _overlay_layer = Control.new()
+        _overlay_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        _overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        add_child(_overlay_layer)
 
         # LOG 收录提示
         _log_toast = Label.new()
@@ -505,6 +508,8 @@ func _make_micro(id: String) -> Control:
                         return MicroTearCalendar.new()
                 "boots_bloom":
                         return MicroBootsBloom.new()
+                "stick_stamps":
+                        return MicroStickStamps.new()
         push_warning("Main: 未知机关「%s」，已跳过" % id)
         return null
 
@@ -593,7 +598,7 @@ func _on_save_done(saved: bool, cal) -> void:
         if saved:
                 # 撕下的这一页已经装进邮包：存档推进到次日，
                 # 「继续旅程」从新的一天开始，不再重玩刚通关的日子。
-                GameState.current_day = mini(finished_day + 1, 16)
+                GameState.current_day = mini(finished_day + 1, 15)
                 GameState.save_game()
         var endcard := EndCardScript.new()
         _overlay_layer.add_child(endcard)
