@@ -9,9 +9,12 @@ extends Control
 ## 现在显式覆盖 default_color 为墨褐色；旁白改用宋体（信纸感）+ 深墨色；
 ## 面板加投影，名牌加描边，整体更像压在画面上的一张信笺。
 ##
-## 输入约定：本控件不拦截鼠标（鼠标事件交给子按钮），推进输入走
-## _unhandled_input —— 因此全屏遮罩类控件（读信器 / 机关 / 菜单）
-## 只要 mouse_filter = STOP 且自行消费点击，就能干净地阻断推进。
+## 输入约定（v0.11 重做）：本控件根节点在可见时 mouse_filter = STOP，
+## 鼠标点击走 _gui_input 推进；空格 / 回车走 _unhandled_input。
+## （此前鼠标点击永不生效：主场景根节点 STOP 吃掉了全部点击，
+##   事件根本到不了 _unhandled_input；加上根节点 IGNORE + 自身 _gui_input 双保险。）
+## 全屏遮罩类控件（读信器 / 机关 / 菜单 / 扉页）都是更靠后的兄弟节点
+## 或 STOP 控件，会先于本层收到点击，自然阻断推进。
 ## 暂停菜单类系统层由 DialogueManager.input_locked 统一锁输入。
 
 signal choice_selected(index: int)
@@ -63,7 +66,9 @@ var _enter_tween: Tween
 
 func _ready() -> void:
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-        mouse_filter = Control.MOUSE_FILTER_IGNORE
+        # v0.11：可见时接住全屏点击用于推进（子按钮仍优先收点）；
+        # 隐藏时 visible=false 会被 GUI 遍历自动跳过，不影响机关收点。
+        mouse_filter = Control.MOUSE_FILTER_STOP
         _font_reg = load(FONT_REGULAR)
         _font_bold = load(FONT_BOLD)
         _font_serif = load(FONT_SERIF)
@@ -92,9 +97,9 @@ func _build_panel() -> void:
         _panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
         _panel.offset_left = 14
         _panel.offset_right = -14
-        _panel.offset_top = -104
+        _panel.offset_top = -112
         _panel.offset_bottom = -10
-        _panel.pivot_offset = Vector2(320, 94)
+        _panel.pivot_offset = Vector2(320, 100)
         add_child(_panel)
 
         var vb := VBoxContainer.new()
@@ -104,7 +109,7 @@ func _build_panel() -> void:
 
         _name_label = Label.new()
         _name_label.text = ""
-        _apply_font(_name_label, _font_bold, 13)
+        _apply_font(_name_label, _font_bold, 14)
         _name_label.add_theme_color_override("font_shadow_color", Color(1, 1, 1, 0.55))
         _name_label.add_theme_constant_override("shadow_offset_y", 1)
         _name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -115,7 +120,7 @@ func _build_panel() -> void:
         _text_label.scroll_active = false
         _text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         _text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-        _apply_rtl_font(_text_label, 14)
+        _apply_rtl_font(_text_label, 15)
         # v0.10 关键修复：Godot 4 的 RichTextLabel 默认字色是近白色，
         # 不覆盖的话角色台词就是「奶油底上的白字」。显式压成墨褐色。
         _text_label.add_theme_color_override("default_color", TEXT_COLOR)
@@ -162,7 +167,7 @@ func _apply_rtl_font(rtl: RichTextLabel, size: int) -> void:
         rtl.add_theme_font_size_override("normal_font_size", size)
         rtl.add_theme_font_size_override("bold_font_size", size)
 
-func _style_button(b: Button, font_size := 13) -> void:
+func _style_button(b: Button, font_size := 14) -> void:
         var sb := StyleBoxFlat.new()
         sb.bg_color = Color(1.0, 0.957, 0.878, 0.98)
         sb.border_color = PANEL_BORDER
@@ -312,24 +317,33 @@ func _on_choice_pressed(i: int) -> void:
 
 # ---------- 推进输入 ----------
 
+## 鼠标点击推进（v0.11）：本层可见时全屏接点；点击在打字中 → 立即显示全文，
+## 已显示完 → 下一句。子按钮（选项）优先收点，不受影响。
+func _gui_input(event: InputEvent) -> void:
+        if not visible or _awaiting_choice:
+                return
+        if DialogueManager.input_locked:
+                return
+        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+                accept_event()
+                if _typing:
+                        _finish_typing()
+                else:
+                        DialogueManager.advance()
+
 func _unhandled_input(event: InputEvent) -> void:
         if not visible or _awaiting_choice:
                 return
         if DialogueManager.input_locked:
                 return
-        var clicked := false
-        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-                clicked = true
-        elif event is InputEventKey and event.pressed and not event.echo:
+        # 鼠标走 _gui_input；键盘不经 GUI，仍从这里推进
+        if event is InputEventKey and event.pressed and not event.echo:
                 if event.keycode == KEY_SPACE or event.keycode == KEY_ENTER:
-                        clicked = true
-        if not clicked:
-                return
-        get_viewport().set_input_as_handled()
-        if _typing:
-                _finish_typing()
-        else:
-                DialogueManager.advance()
+                        get_viewport().set_input_as_handled()
+                        if _typing:
+                                _finish_typing()
+                        else:
+                                DialogueManager.advance()
 
 # ---------- 开关 ----------
 

@@ -9,7 +9,9 @@ shader_type canvas_item;
 // reveal: 0.0 = 不可见 → 1.0 = 完全可见。背景交叉淡化时，
 //       上层背景图从 0 渐变到 1（v0.2：自研 shader 不响应节点 modulate，
 //       因此透明度必须走 uniform，不能动 TextureRect.modulate）。
-// 注意：tint 由 shader 内部处理（自定义 shader 不响应节点 modulate）。
+// v0.11：tint 由「硬乘」改为 55% 柔和混合——原先 evening/rain/typhoon
+//       时段整幅画面被乘到 ~70% 亮度，实机观感又暗又闷；现在时段
+//       只是覆一层水彩色罩，亮度损失减半，画面的空气感保留。
 // ============================================================
 
 uniform float saturation : hint_range(0.0, 1.0) = 1.0;
@@ -20,7 +22,7 @@ void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
 	c.rgb = mix(vec3(g), c.rgb, saturation);
-	c.rgb *= tint.rgb;
+	c.rgb *= mix(vec3(1.0), tint.rgb, 0.55);
 	c.a *= reveal;
 	COLOR = c;
 }

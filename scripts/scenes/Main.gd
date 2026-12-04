@@ -41,6 +41,8 @@ const SAT_SHADER := "res://scripts/fx/fade_sat.gdshader"
 const PEEL_SHADER := "res://scripts/fx/peel.gdshader"
 const GRAIN_SHADER := "res://scripts/fx/grain_vignette.gdshader"
 const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
+const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
+const FONT_SERIF := "res://assets/fonts/NotoSerifSC-Regular.ttf"
 
 ## 背景资产注册表（id → 路径）。新增场景：生成图片 → 放入 assets/art/bg → 在此登记。
 const BG := {
@@ -93,9 +95,16 @@ var _log_tween: Tween
 var _pause_menu: Control = null
 var _day_done := false
 var _time := 0.0
+var _date_card: Control
+var _day_chip: Label
+var _next_day_started := false     # 「睡去」防连点：一次收束只翻一页
 
 func _ready() -> void:
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        # v0.11 关键修复：根节点默认 mouse_filter=STOP 会把每一次鼠标点击
+        # 当作自己的 GUI 输入消费掉，事件到不了对话框的推进逻辑——
+        # 表现为「鼠标点不动对话，只能按空格」。根节点必须穿透。
+        mouse_filter = Control.MOUSE_FILTER_IGNORE
         _build_layers()
         _connect_signals()
         _apply_saturation()
@@ -170,6 +179,10 @@ func _build_layers() -> void:
         if gs != null:
                 gm.shader = gs
         _fx_vignette.material = gm
+        # v0.11：颗粒与暗角减淡（默认 0.05/0.16 在实机上把画面压得发脏发暗）
+        gm.set_shader_parameter("strength", 0.6)
+        gm.set_shader_parameter("grain_amount", 0.035)
+        gm.set_shader_parameter("vignette_amount", 0.10)
         add_child(_fx_vignette)
 
         # 黑场（v0.8 层序修复：黑场在覆盖层之下——fade_out 转场盖住「戏」，
@@ -185,6 +198,33 @@ func _build_layers() -> void:
         _overlay_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         _overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
         add_child(_overlay_layer)
+
+        # 日记扉页层（v0.11 跨日过场）：奶油纸面 +「第 X 天」日期卡，
+        # 每天开始时淡入淡出，像翻开日记新的一页。
+        _date_card = Control.new()
+        _date_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        _date_card.mouse_filter = Control.MOUSE_FILTER_STOP
+        _date_card.visible = false
+        add_child(_date_card)
+
+        # 日期角标（v0.11）：常驻左上角的「第 X 天 · 日期 · 天气」
+        _day_chip = Label.new()
+        _day_chip.text = ""
+        _day_chip.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+        _day_chip.offset_left = 12
+        _day_chip.offset_top = 8
+        _day_chip.offset_right = 420
+        _day_chip.offset_bottom = 26
+        var chip_font: FontFile = load(FONT_REG)
+        if chip_font != null:
+                _day_chip.add_theme_font_override("font", chip_font)
+        _day_chip.add_theme_font_size_override("font_size", 11)
+        _day_chip.add_theme_color_override("font_color", Color(1.0, 0.95, 0.86, 0.95))
+        _day_chip.add_theme_color_override("font_shadow_color", Color(0.18, 0.11, 0.06, 0.8))
+        _day_chip.add_theme_constant_override("shadow_offset_y", 1)
+        _day_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _day_chip.visible = false
+        add_child(_day_chip)
 
         # LOG 收录提示
         _log_toast = Label.new()
@@ -580,21 +620,123 @@ func _on_letter_finished(lr) -> void:
 # ---------- 日子开始 / 结束 ----------
 
 func _begin_day() -> void:
+        _next_day_started = false
         _day_done = false
         GameState.set_day(GameState.current_day)
         _apply_saturation()
         _on_request_particles("none")
+        _dialogue_box.hide_box()
         # 跨日状态清零：上一日的时段染色（evening / dusk）不许带进新的一天
         if _bg_mat_top != null:
                 _bg_mat_top.set_shader_parameter("tint", Color(1, 1, 1))
         if _bg_mat_bottom != null:
                 _bg_mat_bottom.set_shader_parameter("tint", Color(1, 1, 1))
-        # 开场：先覆盖，再剥开
+        # 开场（v0.11 重做）：奶油纸面全覆盖 → 解析当日剧本 →「第 X 天」扉页
+        # → 扉页淡出、纸面剥开 → 日期角标浮现。像翻开日记新的一页。
         _peel_mat.set_shader_parameter("progress", 0.0)
+        _day_chip.visible = false
         var tw := create_tween()
-        tw.tween_interval(0.35)
+        tw.tween_interval(0.3)
         tw.tween_callback(_start_dialogue)
-        tw.tween_method(_set_peel_progress, 0.0, 1.2, 1.5)
+        tw.tween_callback(_show_date_card.bind(GameState.current_day))
+        tw.tween_interval(1.5)          # 扉页淡入 0.4 + 端详 1.1
+        tw.tween_callback(_hide_date_card)
+        tw.tween_method(_set_peel_progress, 0.0, 1.2, 1.6)
+        tw.tween_callback(_show_day_chip)
+
+## 日记扉页：奶油纸面 + 日期，跨日 / 冷开场统一使用
+func _show_date_card(day: int) -> void:
+        for c in _date_card.get_children():
+                c.queue_free()
+        var paper := ColorRect.new()
+        paper.color = Color(1.0, 0.957, 0.878)
+        paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _date_card.add_child(paper)
+
+        var vb := VBoxContainer.new()
+        vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+        vb.grow_horizontal = Control.GROW_DIRECTION_BOTH
+        vb.grow_vertical = Control.GROW_DIRECTION_BOTH
+        vb.add_theme_constant_override("separation", 7)
+        vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        _date_card.add_child(vb)
+
+        var bold: FontFile = load(FONT_BOLD)
+        var serif: FontFile = load(FONT_SERIF)
+        var reg: FontFile = load(FONT_REG)
+
+        var day_label := Label.new()
+        day_label.text = "第 %d 天" % day
+        day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        if bold != null:
+                day_label.add_theme_font_override("font", bold)
+        day_label.add_theme_font_size_override("font_size", 26)
+        day_label.add_theme_color_override("font_color", Color(0.24, 0.2, 0.16))
+        vb.add_child(day_label)
+
+        var date_text := DialogueManager.day_date_text
+        if date_text == "":
+                date_text = GameState.day_name(day)
+        var date_label := Label.new()
+        date_label.text = date_text
+        date_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        if serif != null:
+                date_label.add_theme_font_override("font", serif)
+        date_label.add_theme_font_size_override("font_size", 14)
+        date_label.add_theme_color_override("font_color", Color(0.45, 0.38, 0.30))
+        vb.add_child(date_label)
+
+        # 蜜糖短横线（居中的信纸分隔线）
+        var line_wrap := HBoxContainer.new()
+        line_wrap.alignment = BoxContainer.ALIGNMENT_CENTER
+        line_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        vb.add_child(line_wrap)
+        var rule := ColorRect.new()
+        rule.color = Color(0.969, 0.698, 0.404, 0.65)
+        rule.custom_minimum_size = Vector2(110, 1)
+        line_wrap.add_child(rule)
+
+        var w_head := _weather_head()
+        var w_label := Label.new()
+        w_label.text = w_head
+        w_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        if reg != null:
+                w_label.add_theme_font_override("font", reg)
+        w_label.add_theme_font_size_override("font_size", 12)
+        w_label.add_theme_color_override("font_color", Color(0.55, 0.47, 0.38))
+        vb.add_child(w_label)
+
+        _date_card.modulate.a = 0.0
+        _date_card.visible = true
+        var tw := create_tween()
+        tw.tween_property(_date_card, "modulate:a", 1.0, 0.4)
+
+func _hide_date_card() -> void:
+        var out := create_tween()
+        out.tween_property(_date_card, "modulate:a", 0.0, 0.5)
+        out.tween_callback(_reset_date_card)
+
+func _reset_date_card() -> void:
+        _date_card.visible = false
+        _date_card.modulate.a = 1.0
+
+func _weather_head() -> String:
+        var w := DialogueManager.day_weather
+        var cut := w.find(" ·")
+        if cut >= 0:
+                w = w.substr(0, cut)
+        return w
+
+func _show_day_chip() -> void:
+        var date_text := DialogueManager.day_date_text
+        if date_text == "":
+                date_text = GameState.day_name(GameState.current_day)
+        _day_chip.text = "第 %d 天 · %s · %s" % [GameState.current_day, date_text, _weather_head()]
+        _day_chip.modulate.a = 0.0
+        _day_chip.visible = true
+        var tw := create_tween()
+        tw.tween_property(_day_chip, "modulate:a", 1.0, 0.6)
 
 func _start_dialogue() -> void:
         if not DialogueManager.start_day(GameState.current_day):
@@ -638,9 +780,22 @@ func _on_save_done(saved: bool, cal) -> void:
                 GameState.current_day = mini(finished_day + 1, 16)
                 GameState.save_game()
         var endcard := EndCardScript.new()
+        endcard.has_next = GameState.current_day > finished_day
         _overlay_layer.add_child(endcard)
         endcard.setup(finished_day)
+        endcard.next_day.connect(_on_next_day.bind(endcard))
         endcard.returned.connect(_on_return_title)
+
+## 「睡去 · 迎来下一日」：收束卡淡出，直接翻开新的一页日记（不再回标题绕一圈）
+func _on_next_day(card: Control) -> void:
+        if _next_day_started:
+                return
+        _next_day_started = true
+        AudioManager.play_sfx("paper", -6.0)
+        var tw := create_tween()
+        tw.tween_property(card, "modulate:a", 0.0, 0.45)
+        tw.tween_callback(card.queue_free)
+        tw.tween_callback(_begin_day)
 
 func _on_return_title() -> void:
         get_tree().change_scene_to_file("res://scenes/Title.tscn")

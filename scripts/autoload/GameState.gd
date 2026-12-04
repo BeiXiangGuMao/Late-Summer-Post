@@ -9,7 +9,7 @@ extends Node
 ##   阿萤的发绳 #FF8C42 / 雨靴 #FFD23F
 
 const GAME_TITLE := "夏末邮局"
-const VERSION := "v0.10 预览内测版 · Day1-16 全线贯通"
+const VERSION := "v0.11 预览内测版 · Day1-16 全线贯通"
 const SAVE_PATH := "user://save.json"
 const META_PATH := "user://meta.json"
 
