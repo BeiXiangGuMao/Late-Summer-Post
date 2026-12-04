@@ -7,9 +7,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const BOX_CENTER := Vector2(330, 178)
 const BOX_SIZE := Vector2(150, 224)      # 筒身
 const NEED_PER_SPOT := 430.0
@@ -45,7 +42,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self

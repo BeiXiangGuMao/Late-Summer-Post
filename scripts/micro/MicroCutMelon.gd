@@ -7,9 +7,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const MELON_CENTER := Vector2(320, 150)
 const MELON_R := 84.0
 const LANES := [-34.0, 0.0, 34.0]          # 三条切线（相对瓜心）
@@ -36,7 +33,6 @@ func _ready() -> void:
 	super._ready()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-
 
 	_scene = SceneDraw.new()
 	_scene.game = self

@@ -7,9 +7,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const BAG_RECT := Rect2(210, 128, 220, 132)   # 邮包（正面朝上时）
 const NEED := 780.0                            # 每面需要的摩擦距离（px）
 
@@ -46,7 +43,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self

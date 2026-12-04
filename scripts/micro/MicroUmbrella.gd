@@ -10,8 +10,6 @@ const TURNS_NEEDED := 3.0
 const CANOPY_A := Color("f7b267")   # 蜜糖
 const CANOPY_B := Color("ff8c42")   # 阿萤发绳橙
 const HANDLE := Color(0.45, 0.28, 0.10)
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
 
 var _holder: Node2D
 var _accum := 0.0
@@ -26,7 +24,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         # 门板与挂钩（静态装饰）
         var door_hook := HookDraw.new()

@@ -8,9 +8,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 ## 布局（640×360）
 const BOOTS_COL := Color(1.0, 0.824, 0.248)      # #FFD23F 雨靴黄（永不褪色）
 const BOOTS_DARK := Color(0.82, 0.64, 0.14)
@@ -60,7 +57,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self

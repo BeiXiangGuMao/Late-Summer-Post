@@ -6,9 +6,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const BOX_DEFS := [
         {"key": "blue", "label": "蓝戳 · 近郊"},
         {"key": "red", "label": "红戳 · 本市"},
@@ -34,7 +31,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         # 邮格（三个）
         var bx := [70.0, 250.0, 430.0]

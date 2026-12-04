@@ -7,8 +7,6 @@ extends "res://scripts/micro/MicroBase.gd"
 signal finished
 
 const CAT_TEX := "res://assets/art/props/cat.png"
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
 
 const BOWL_CENTER := Vector2(300, 258)
 const FED_NEEDED := 3
@@ -26,7 +24,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         # 地板提示圈（碗）
         var bowl := BowlDraw.new()

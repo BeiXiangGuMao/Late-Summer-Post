@@ -6,9 +6,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const PAGE_A := Rect2(84, 66, 226, 200)
 const PAGE_B := Rect2(330, 66, 226, 200)
 const PAPER := Color(1.0, 0.97, 0.90)
@@ -37,7 +34,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self

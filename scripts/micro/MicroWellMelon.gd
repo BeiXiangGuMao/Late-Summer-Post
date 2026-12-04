@@ -7,9 +7,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const CRANK_CENTER := Vector2(408, 92)     # 摇柄中心
 const MELON_X := 320.0
 const MELON_TOP_Y := 128.0                 # 绳放尽前西瓜最高处
@@ -41,7 +38,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self

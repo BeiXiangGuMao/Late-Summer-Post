@@ -8,9 +8,6 @@ extends "res://scripts/micro/MicroBase.gd"
 
 signal finished
 
-const FONT_REG := "res://assets/fonts/NotoSansSC-Regular.ttf"
-const FONT_BOLD := "res://assets/fonts/NotoSansSC-Bold.ttf"
-
 const PAD_RECT := Rect2(508, 168, 100, 66)     # 印台
 const SLIP_POS := [Vector2(96, 196), Vector2(244, 186), Vector2(392, 200)]
 const SLIP_SIZE := Vector2(136, 92)
@@ -50,7 +47,6 @@ func _ready() -> void:
         super._ready()
         set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         mouse_filter = Control.MOUSE_FILTER_STOP
-
 
         _scene = SceneDraw.new()
         _scene.game = self
